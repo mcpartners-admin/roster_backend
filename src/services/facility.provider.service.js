@@ -76,7 +76,7 @@ const detectCommonType = (headers, cells) => {
   if (/specialist|spec/.test(sourceType)) return "Individual";
   if (/primary|\bpcp\b/.test(sourceType)) return "primary_care_provider";
   if (/individual/.test(sourceType)) return "Individual";
-  if (has("facility type", "contract year (required)", "primary specialty code (required)")) {
+  if (has("facility type", "contract year (required)")) {
     return "Hospital";
   }
   if (has("pcp/spec")) {
@@ -219,7 +219,7 @@ const importFromExcel = async (filePath) => {
         phone: get("phone (required)", "phone"),
       };
 
-      const required = ["languages", "contractYear", "primarySpecialty", "primarySpecialtyCode", "address", "city", "state", "zip", "phone"];
+      const required = ["languages", "contractYear", "address", "city", "state", "zip", "phone"];
       const missing = required.filter((field) => Array.isArray(document[field])
         ? document[field].length === 0
         : !document[field]);

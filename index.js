@@ -72,7 +72,7 @@ const connectDB = async () => {
 
 const startServer = (port = process.env.PORT || 5000) => {
   connectDB()
-  // generateProviderDirectory()
+  generateProviderDirectory()
   .catch(
     async (error) => {
       console.error("\nProvider directory generation failed:\n" );
