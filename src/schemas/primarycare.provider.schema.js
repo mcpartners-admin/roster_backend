@@ -16,9 +16,10 @@ const primaryCareProviderSchema = new mongoose.Schema(
     city: { type: String, required: true, trim: true, default: "" },
     state: { type: String, required: true, trim: true, default: "" },
     zip: { type: String, required: true, trim: true, default: "" },
-    providerId: { type: String, trim: true, default: "" },
-    practiceId: { type: String, trim: true, default: "" },
-    locationId: { type: String, trim: true, default: "" },
+    phone: { type: String, trim: true, default: "" },
+    mcpProviderId: { type: String, trim: true, default: "" },
+    groupId: { type: String, trim: true, default: "" },
+    
   },
   { timestamps: true }
 );

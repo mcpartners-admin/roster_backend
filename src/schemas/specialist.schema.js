@@ -25,6 +25,8 @@ const specialistSchema = new mongoose.Schema(
       phone: { type: String, trim: true, default: "" },
     },
     groupName: { type: String, default: "" },
+    groupId: { type: String, trim: true, default: "" },
+    mcpProviderId: { type: String, trim: true, default: "" },
     contractYear: { type: String, default: "" },
     primarySpecialty: { type: String, default: "" },
     specialistCode: { type: String, default: "" },

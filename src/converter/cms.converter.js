@@ -10,7 +10,7 @@ async function convertExcelToCmsJson(filePath, outputDir = path.resolve(__dirnam
   const startTime = process.hrtime.bigint();
   console.log(`Starting conversion of Excel file: ${startTime}`);
   const workbook = XLSX.readFile(filePath);
-  const sheet = workbook.Sheets[workbook.SheetNames[0]];
+  const sheet = workbook.Sheets[workbook.SheetNames[1]];
 
 const rows = XLSX.utils.sheet_to_json(sheet, {
   defval: "",
@@ -26,14 +26,15 @@ const rows = XLSX.utils.sheet_to_json(sheet, {
   
     const row = rows[index];
     const normalizedRow = normalizeRow(row);
-    // const validation = validateNormalizedRow(normalizedRow);
+    
+    const validation = validateNormalizedRow(normalizedRow);
 
-    // if (!validation.valid) {
-    //   skippedRows += 1;
-    //   validation.errors.forEach((issue) => logger.record(index + 2, normalizedRow.npi, issue));
-    //   validation.warnings.forEach((issue) => logger.record(index + 2, normalizedRow.npi, issue));
-    //   continue;
-    // }
+    if (!validation.valid) {
+      skippedRows += 1;
+      validation.errors.forEach((issue) => logger.record(index + 2, normalizedRow.npi, issue));
+      validation.warnings.forEach((issue) => logger.record(index + 2, normalizedRow.npi, issue));
+      continue;
+    }
     const providerKey = normalizedRow.npi;
     let provider = providers.get(providerKey);
 
@@ -56,7 +57,7 @@ const rows = XLSX.utils.sheet_to_json(sheet, {
 
   const finalizedProviders = Array.from(providers.values()).map(finalizeProvider);
 
-  const outputPath = path.join(outputDir, "providerrrrrr_directoryeee.json");
+  const outputPath = path.join(outputDir, "provider_directory.json");
   await fs.ensureDir(outputDir);
   fs.writeFileSync(
     outputPath,

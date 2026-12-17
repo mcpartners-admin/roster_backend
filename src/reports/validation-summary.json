@@ -1,17 +1,17 @@
 {
-  "totalRows": 1111,
-  "validRows": 435,
-  "skippedRows": 0,
-  "executionTime": "340.637399ms",
+  "totalRows": 5676,
+  "validRows": 1647,
+  "skippedRows": 2,
+  "executionTime": "3598.814358ms",
   "memoryUsage": {
-    "rss": "143MB",
-    "heapUsed": "62MB",
-    "heapTotal": "73MB"
+    "rss": "408MB",
+    "heapUsed": "209MB",
+    "heapTotal": "233MB"
   },
-  "duplicateProviders": 676,
-  "warnings": 0,
-  "errors": 0,
+  "duplicateProviders": 4029,
+  "warnings": 466,
+  "errors": 2,
   "performance": {
-    "rowsPerSecond": 3262
+    "rowsPerSecond": 1577
   }
 }

@@ -30,6 +30,14 @@ function normalizeAccepting(value) {
   return normalizeString(value);
 }
 
+function normalizeProviderClassification(value) {
+  if (value === null || value === undefined) {
+    return "";
+  }
+
+  return String(value).trim().toUpperCase();
+}
+
 function normalizeType(value) {
   if (!value) {
     return null;
@@ -69,6 +77,19 @@ function pickValue(row, headers) {
 }
 
 function normalizeRow(row = {}) {
+  const providerClassification = normalizeProviderClassification(
+    pickValue(row, [
+      "Type (Spcialist/PCP)",
+      "Type (Specialist/PCP)",
+      "Type Specialist/PCP",
+    ])
+  );
+  const accepting = providerClassification === "SPC"
+    ? ""
+    : providerClassification === "PCP"
+      ? "accepting "
+      : normalizeAccepting(pickValue(row, ["accepting"]));
+
   const normalized = {
     npi: normalizeString(pickValue(row, ["npi (required)"])),
     type: normalizeType(pickValue(row, ["type (required)"])),
@@ -82,7 +103,7 @@ function normalizeRow(row = {}) {
     languages: [
       normalizeString(pickValue(row, ["languages (required)"])),
     ].filter((item) => item !== undefined && item !== null && item !== ""),
-    accepting: normalizeAccepting(pickValue(row, ["accepting"])),
+    accepting,
     specialty: [
       normalizeSpecialty(pickValue(row, ["Primary Specialty code (required)"]))
     ].filter((item) => item !== undefined && item !== null && item !== ""),

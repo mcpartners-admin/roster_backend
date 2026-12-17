@@ -21,6 +21,7 @@ const getProvidersByRoster = async (rosterName) => {
 
 const convertExcelToJson = async (filePath) => {
   const result = await convertExcelToCmsJson(filePath);
+  console.log("Conversion result summary:", result);
   return result.summary;
 };
 

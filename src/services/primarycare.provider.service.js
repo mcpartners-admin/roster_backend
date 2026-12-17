@@ -19,17 +19,12 @@ const value = (row, ...names) => {
 const splitList = (text) => text ? text.split(/[,;|]/).map((item) => item.trim()).filter(Boolean) : [];
 const isEmptyRow = (row) => Object.values(row).every((item) => item === "" || item == null);
 
-const normalizeIdentityPart = (item) => String(item || "").trim().toLowerCase();
-const specialistIdentity = (data) => JSON.stringify([
-    normalizeIdentityPart(data.npi),
-    normalizeIdentityPart(data.name?.first),
-    normalizeIdentityPart(data.name?.last),
-    normalizeIdentityPart(data.address?.address),
-    normalizeIdentityPart(data.address?.address2),
-    normalizeIdentityPart(data.address?.city),
-    normalizeIdentityPart(data.address?.state),
-    normalizeIdentityPart(data.address?.zip),
-]);
+const identityFilter = (kind, data) => ({
+  npi: data.npi,
+  city: kind === "specialist" ? data.address.city : data.city,
+  state: kind === "specialist" ? data.address.state : data.state,
+  zip: kind === "specialist" ? data.address.zip : data.zip,
+});
 
 // Older versions created a unique index on NPI alone. Remove that obsolete
 // index so multiple distinct specialist records can share an NPI.
@@ -40,7 +35,7 @@ const removeLegacyUniqueNpiIndex = async () => {
 };
 
 const getHeaderRowIndex = (sheet) => {
-  const requiredHeaders = ["npi", "firstname", "lastname", "pcpspecialty"];
+  const requiredHeaders = ["npi", "firstname", "lastname", "typespcialistpcp"];
   const headerRows = XLSX.utils.sheet_to_json(sheet, { header: 1, blankrows: false });
   for (let index = 0; index < Math.min(headerRows.length, 30); index += 1) {
     const firstRow = headerRows[index] || [];
@@ -72,10 +67,11 @@ const mapPcp = (row) => ({
   city: value(row, "city"),
   state: value(row, "state"),
   zip: value(row, "zip"),
+  phone: value(row, "phone"),
   degree: value(row, "type"),
   accepting: value(row, "accepting"),
-  practiceId: value(row, "groupid"),
-  providerId: value(row, "mcproviderid", "mcpproviderid"),
+  groupId: value(row, "groupid"),
+  mcpProviderId: value(row, "mcproviderid", "mcpproviderid"),
 });
 
 const mapSpecialist = (row) => ({
@@ -100,7 +96,7 @@ const mapSpecialist = (row) => ({
   specialtyCode: value(row, "specialtycode"),
   groupId: value(row, "groupid"),
   mcpProviderId: value(row, "mcpproviderid"),
-  providerType: value(row, "typespcialistpcp", "typespecialistpcp", "providertype"),
+  providerType: value(row, "typespcialistpcp", "providertype"),
 });
 
 const importExcel = async (filePath) => {
@@ -121,14 +117,18 @@ const importExcel = async (filePath) => {
   rows.forEach((row, index) => {
     if (isEmptyRow(row)) return;
     const rowNumber = index + headerRowIndex + 2;
-    const classification = value(row, "pcpspecialty").toUpperCase();
-    const isSpecialist = classification === "SPC";
+    const classification = value(row, "typespcialistpcp", "typespecialistpcp", "providertype").toUpperCase();
+    const isSpecialist = classification === "SPC"||classification === "SP";
     if (!isSpecialist && classification !== "PCP") {
       failedRows.push({ row: rowNumber, npi: value(row, "npi"), message: 'PCP/Specialty must be "SPC" or "PCP"' });
       return;
     }
     const Model = isSpecialist ? Specialist : PrimaryCareProvider;
     const data = isSpecialist ? mapSpecialist(row) : mapPcp(row);
+    if (!data.npi) {
+      failedRows.push({ row: rowNumber, npi: "", message: "Missing required NPI" });
+      return;
+    }
     if (isSpecialist) {
       const missing = [
         ["npi", data.npi], ["first name", data.name.first], ["last name", data.name.last],
@@ -146,43 +146,36 @@ const importExcel = async (filePath) => {
       failedRows.push({ row: rowNumber, npi: data.npi || "", message: error.message });
       return;
     }
-    candidates[isSpecialist ? "specialist" : "pcp"].push({ row: rowNumber, data: doc.toObject() });
+    const normalizedData = doc.toObject();
+    delete normalizedData._id;
+    delete normalizedData.__v;
+    candidates[isSpecialist ? "specialist" : "pcp"].push({ row: rowNumber, data: normalizedData });
   });
 
-  const duplicateRows = [];
   const insertedCounts = { pcp: 0, specialist: 0 };
+  const updatedCounts = { pcp: 0, specialist: 0 };
   for (const [kind, Model] of [["pcp", PrimaryCareProvider], ["specialist", Specialist]]) {
     const batch = candidates[kind];
-    const seen = new Set();
-    const existingNpis = [...new Set(batch.map(({ data }) => data.npi))];
-    const existing = existingNpis.length
-      ? await Model.find({ npi: { $in: existingNpis } }).lean()
-      : [];
-    const existingSet = new Set(
-      kind === "specialist"
-        ? existing.map(specialistIdentity)
-        : existing.map((item) => item.npi)
-    );
-    const records = [];
     for (const item of batch) {
-      const identity = kind === "specialist" ? specialistIdentity(item.data) : item.data.npi;
-      if (kind === "specialist"
-        ? existingSet.has(identity) || seen.has(identity)
-        : item.data.npi && (existingSet.has(identity) || seen.has(identity))) {
-        duplicateRows.push({ row: item.row, npi: item.data.npi, message: `Duplicate ${kind} NPI already exists` });
-      } else {
-        if (kind === "specialist" || item.data.npi) seen.add(identity);
-        records.push(item.data);
-      }
+      const result = await Model.updateOne(
+        identityFilter(kind, item.data),
+        { $set: item.data },
+        { upsert: true, runValidators: true, setDefaultsOnInsert: true }
+      );
+      const upsertedCount = result.upsertedCount ?? (result.upserted?.length || 0);
+      if (upsertedCount) insertedCounts[kind] += upsertedCount;
+      else updatedCounts[kind] += 1;
     }
-    if (records.length) insertedCounts[kind] = (await Model.insertMany(records, { ordered: false })).length;
   }
 
   const insertedCount = insertedCounts.pcp + insertedCounts.specialist;
+  const updatedCount = updatedCounts.pcp + updatedCounts.specialist;
   return {
-    totalRows: rows.length, insertedCount, insertedPcpCount: insertedCounts.pcp,
+    totalRows: rows.length, insertedCount, updatedCount,
+    insertedPcpCount: insertedCounts.pcp, updatedPcpCount: updatedCounts.pcp,
     insertedSpecialistCount: insertedCounts.specialist,
-    duplicateCount: duplicateRows.length, duplicateRows,
+    updatedSpecialistCount: updatedCounts.specialist,
+    duplicateCount: 0, duplicateRows: [],
     failedCount: failedRows.length, failedRows,
   };
 };

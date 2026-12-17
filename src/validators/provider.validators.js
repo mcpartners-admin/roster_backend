@@ -61,9 +61,9 @@ function validateNormalizedRow(row = {}) {
     errors.push(createIssue("state", "State must be two uppercase letters", row.state));
   }
 
-  // if (!row.zip || !ZIP_PATTERN.test(String(row.zip))) {
-  //   errors.push(createIssue("zip", "ZIP must be five digits", row.zip));
-  // }
+  if (!row.zip || !ZIP_PATTERN.test(String(row.zip))) {
+    errors.push(createIssue("zip", "ZIP must be five digits", row.zip));
+  }
 
   if (!row.phone || !PHONE_PATTERN.test(String(row.phone))) {
     errors.push(createIssue("phone", "Phone must be ten digits", row.phone));
@@ -80,6 +80,7 @@ function validateNormalizedRow(row = {}) {
   // }
 
   if (!row.specialty || !Array.isArray(row.specialty) || row.specialty.length === 0) {
+    // console.log("Specialty is missing for row:", row);
     errors.push(createIssue("specialty", "Specialty is missing", row.specialty));
   }
 

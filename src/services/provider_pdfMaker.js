@@ -3,20 +3,19 @@ const path = require("path");
 const PCP = require("../schemas/primarycare.provider.schema");
 const Specialist = require("../schemas/specialist.schema");
 const FacilityProvider = require("../schemas/facility.provider.schema");
-const {PDFDocument,StandardFonts,rgb,} = require("pdf-lib");
-
+const { PDFDocument, StandardFonts, rgb } = require("pdf-lib");
 
 const CONFIG = {
   templatePath: path.join(
     "src",
     "templates",
-    "MCP_2027_Provider_Directory_Alphabetical_with_Introduction.pdf"
+    "MCP_2027_Provider_Directory_Alphabetical_with_Introduction.pdf",
   ),
 
   outputPath: path.join(
     "src",
     "output",
-    "MCP_2027_Provider_Directory_with_Introduction.pdf"
+    "MCP_2027_Provider_Directory_with_Introduction.pdf",
   ),
 
   // Zero-based index of the template page
@@ -54,34 +53,17 @@ const CONFIG = {
   COVER_BODY_FROM_Y: 42,
   COVER_BODY_TO_Y: 700,
 
-  FOOTER_TEXT:
-    "MCP 2027 Provider Directory - Harris County",
+  FOOTER_TEXT: "MCP 2027 Provider Directory - Harris County",
 
   FOOTER_SIZE: 7.5,
 
-  SECTION_COLOR: rgb(
-    0.08,
-    0.20,
-    0.36
-  ),
+  SECTION_COLOR: rgb(0.08, 0.2, 0.36),
 
-  FOOTER_COLOR: rgb(
-    0.45,
-    0.45,
-    0.45
-  ),
+  FOOTER_COLOR: rgb(0.45, 0.45, 0.45),
 
-  BLACK: rgb(
-    0,
-    0,
-    0
-  ),
+  BLACK: rgb(0, 0, 0),
 
-  LIGHT_LINE: rgb(
-    0.82,
-    0.82,
-    0.82
-  ),
+  LIGHT_LINE: rgb(0.82, 0.82, 0.82),
 };
 
 // ============================================================
@@ -96,199 +78,142 @@ const PROVIDER_CONFIG = {
   // ==========================================================
 
   SPECIALTY_MAP: {
-    "207Q00000X":"Family Medicine",
-    "208600000X":"General Surgery",
-    "208G00000X":"Cardiothoracic Surgery",
-    "363L00000X":"Nurse Practitioner",
-    "163WW0000X":"Wound Care",
-    "207RR0500X":"Rheumatology",
-    "207X00000X":"Orthopedic Surgery",
-    "207RN0300X":"Nephrology",
-    "207R00000X":"Internal Medicine",
-    "213E00000X":"Podiatry",
-    "2084N0400X":"Neurology",
-    "2086S0122X":"Plastic Surgery",
-    "207RI0200X":"Infectious Diseases",
-    "207RC0000X":"Cardiology",
-    "207RX0202X":"Oncology",
-    "225100000X":"Physical Therapy",
-    "207RP1001X":"Pulmonary Diseases",
-    "208VP0000X":"Pain Management",
-    "363LF0000X":"Family Nurse Practitioner",
-    "2086S0129X":"Vascular Surgery",
-    "208800000X":"Urology",
-    "208C00000X":"Colon & Rectal Surgery",
+    "207Q00000X": "Family Medicine",
+    "208600000X": "General Surgery",
+    "208G00000X": "Cardiothoracic Surgery",
+    "363L00000X": "Nurse Practitioner",
+    "163WW0000X": "Wound Care",
+    "207RR0500X": "Rheumatology",
+    "207X00000X": "Orthopedic Surgery",
+    "207RN0300X": "Nephrology",
+    "207R00000X": "Internal Medicine",
+    "213E00000X": "Podiatry",
+    "2084N0400X": "Neurology",
+    "2086S0122X": "Plastic Surgery",
+    "207RI0200X": "Infectious Diseases",
+    "207RC0000X": "Cardiology",
+    "207RX0202X": "Oncology",
+    "225100000X": "Physical Therapy",
+    "207RP1001X": "Pulmonary Diseases",
+    "208VP0000X": "Pain Management",
+    "363LF0000X": "Family Nurse Practitioner",
+    "2086S0129X": "Vascular Surgery",
+    "208800000X": "Urology",
+    "208C00000X": "Colon & Rectal Surgery",
 
-    "207V00000X":
-      "Obstetrics & Gynecology",
+    "207V00000X": "Obstetrics & Gynecology",
 
-    "133V00000X":
-      "Registered Dietitian",
+    "133V00000X": "Registered Dietitian",
 
-    "363LA2100X":
-      "Acute Care Nurse Practitioner",
+    "363LA2100X": "Acute Care Nurse Practitioner",
 
-    "2085R0204X":
-      "Interventional Radiology",
+    "2085R0204X": "Interventional Radiology",
 
-    "207RG0100X":
-      "Gastroenterology",
+    "207RG0100X": "Gastroenterology",
 
-    "2080P0205X":
-      "Endocrinology",
+    "2080P0205X": "Endocrinology",
 
-    "207K00000X":
-      "Allergy & Immunology",
+    "207K00000X": "Allergy & Immunology",
 
-    "2085R0001X":
-      "Radiation Oncology",
+    "2085R0001X": "Radiation Oncology",
 
-    "363LP0808X":
-      "Psychiatric/Mental Health Nurse Practitioner",
+    "363LP0808X": "Psychiatric/Mental Health Nurse Practitioner",
 
-    "207T00000X":
-      "Neurosurgery",
+    "207T00000X": "Neurosurgery",
 
-    "2084P0800X":
-      "Psychiatry",
+    "2084P0800X": "Psychiatry",
 
-    "152W00000X":
-      "Optometry",
+    "152W00000X": "Optometry",
 
-    "101YM0800X":
-      "Mental Health Counselor",
+    "101YM0800X": "Mental Health Counselor",
 
-    "367A00000X":
-      "Advanced Practice Midwife",
+    "367A00000X": "Advanced Practice Midwife",
 
-    "101Y00000X":
-      "Counselor",
+    "101Y00000X": "Counselor",
 
-    "1041C0700X":
-      "Clinical Social Worker",
+    "1041C0700X": "Clinical Social Worker",
 
-    "207W00000X":
-      "Ophthalmology",
+    "207W00000X": "Ophthalmology",
 
-    "207Y00000X":
-      "Otolaryngology",
+    "207Y00000X": "Otolaryngology",
 
-    "207N00000X":
-      "Dermatology",
+    "207N00000X": "Dermatology",
 
-    "207ND0900X":
-      "Dermapathology",
+    "207ND0900X": "Dermapathology",
 
-    "122300000X":
-      "Dentistry",
+    "122300000X": "Dentistry",
 
-    "207RC0200X":
-      "Pulmonary & Critical Care",
+    "207RC0200X": "Pulmonary & Critical Care",
 
-    "2080P0214X":
-      "Pediatric Pulmonology",
+    "2080P0214X": "Pediatric Pulmonology",
 
-    "207RH0000X":
-      "Hematology",
+    "207RH0000X": "Hematology",
 
-    "207RH0003X":
-      "Hematology & Oncology",
+    "207RH0003X": "Hematology & Oncology",
 
-    "207VX0201X":
-      "Gynecologic Oncology",
+    "207VX0201X": "Gynecologic Oncology",
 
-    "363A00000X":
-      "Physician Assistant",
+    "363A00000X": "Physician Assistant",
 
-    "208100000X":
-      "Physical Medicine and Rehabilitation",
+    "208100000X": "Physical Medicine and Rehabilitation",
 
-    "2086X0206X":
-      "Surgical Oncology",
+    "2086X0206X": "Surgical Oncology",
 
-    "207RC0001X":
-      "Cardiac Electrophysiology",
+    "207RC0001X": "Cardiac Electrophysiology",
 
-    "2080P0202X":
-      "Pediatric Cardiology",
+    "2080P0202X": "Pediatric Cardiology",
 
-    "111N00000X":
-      "Chiropractic",
+    "111N00000X": "Chiropractic",
 
-    "103TC0700X":
-      "Clinical Psychologist",
+    "103TC0700X": "Clinical Psychologist",
 
-    "207P00000X":
-      "Emergency Medicine",
+    "207P00000X": "Emergency Medicine",
 
-    "208D00000X":
-      "General Practice",
+    "208D00000X": "General Practice",
 
-    "207RI0011X":
-      "Interventional Cardiology",
+    "207RI0011X": "Interventional Cardiology",
 
-    "2084B0040X":
-      "Neuropsychiatry",
+    "2084B0040X": "Neuropsychiatry",
 
-    "225X00000X":
-      "Occupational Therapist",
+    "225X00000X": "Occupational Therapist",
 
-    "208000000X":
-      "Pediatrics",
+    "208000000X": "Pediatrics",
 
-    "2083P0901X":
-      "Preventive Medicine",
+    "2083P0901X": "Preventive Medicine",
 
-    "207RS0012X":
-      "Sleep Medicine",
+    "207RS0012X": "Sleep Medicine",
 
-    "235Z00000X":
-      "Speech Pathology",
+    "235Z00000X": "Speech Pathology",
 
-    "106H00000X":
-      "Marriage & Family Therapist",
+    "106H00000X": "Marriage & Family Therapist",
 
-    "101YP2500X":
-      "Counselor",
+    "101YP2500X": "Counselor",
 
-    "103TC1900X":
-      "Counseling Psychologist",
+    "103TC1900X": "Counseling Psychologist",
 
-    "103T00000X":
-      "Psychologist",
+    "103T00000X": "Psychologist",
 
-    "170300000X":
-      "Certified Genetic Counselor",
+    "170300000X": "Certified Genetic Counselor",
 
-    "251G00000X":
-      "Hospice and Palliative Medicine",
+    "251G00000X": "Hospice and Palliative Medicine",
 
-    "363LA2200X":
-      "Adult Nurse Practitioner",
+    "363LA2200X": "Adult Nurse Practitioner",
 
-    "363LG0600X":
-      "Adult-Gerontology Acute Care Nurse Practitioner",
+    "363LG0600X": "Adult-Gerontology Acute Care Nurse Practitioner",
 
-    "207L00000X":
-      "Anesthesiology",
+    "207L00000X": "Anesthesiology",
 
-    "207LC0200X":
-      "Critical Care Medicine",
+    "207LC0200X": "Critical Care Medicine",
 
-    "207WX0107X":
-      "Retinal Ophthalmology",
+    "207WX0107X": "Retinal Ophthalmology",
 
-    "207XX0005X":
-      "Orthopaedic Sports Medicine",
+    "207XX0005X": "Orthopaedic Sports Medicine",
 
-    "2085R0202X":
-      "Diagnostic Radiology",
+    "2085R0202X": "Diagnostic Radiology",
 
-    "207RE0101X":
-      "Endocrinology",
+    "207RE0101X": "Endocrinology",
 
-    "213ES0103X":
-      "Foot & Ankle Surgery",
+    "213ES0103X": "Foot & Ankle Surgery",
   },
 
   // ==========================================================
@@ -296,41 +221,29 @@ const PROVIDER_CONFIG = {
   // ==========================================================
 
   FACILITY_SPECIALTY_MAP: {
-    "040":
-      "Acute Inpatient Services",
+    "040": "Acute Inpatient Services",
 
-    "041":
-      "Cardiac Surgery Program",
+    "041": "Cardiac Surgery Program",
 
-    "042":
-      "Cardiac Catheterization Services",
+    "042": "Cardiac Catheterization Services",
 
-    "043":
-      "Critical Care Services - Intensive Care Units (ICU)",
+    "043": "Critical Care Services - Intensive Care Units (ICU)",
 
-    "045":
-      "Surgical Services (Outpatient or ASC)",
+    "045": "Surgical Services (Outpatient or ASC)",
 
-    "046":
-      "Skilled Nursing Facility",
+    "046": "Skilled Nursing Facility",
 
-    "047":
-      "Diagnostic Radiology",
+    "047": "Diagnostic Radiology",
 
-    "048":
-      "Mammography",
+    "048": "Mammography",
 
-    "049":
-      "Physical Therapy",
+    "049": "Physical Therapy",
 
-    "050":
-      "Occupational Therapy",
+    "050": "Occupational Therapy",
 
-    "051":
-      "Speech Therapy",
+    "051": "Speech Therapy",
 
-    "055":
-      "Home Health",
+    "055": "Home Health",
   },
 };
 
@@ -340,8 +253,7 @@ const PROVIDER_CONFIG = {
 
 const INTRO_PAGE_1 = [
   {
-    text:
-      "MedCare Partners Health Plan of Texas",
+    text: "MedCare Partners Health Plan of Texas",
 
     size: 21,
 
@@ -353,8 +265,7 @@ const INTRO_PAGE_1 = [
   },
 
   {
-    text:
-      "HMO Plan",
+    text: "HMO Plan",
 
     size: 15,
 
@@ -366,8 +277,7 @@ const INTRO_PAGE_1 = [
   },
 
   {
-    text:
-      "Provider Directory",
+    text: "Provider Directory",
 
     size: 18,
 
@@ -379,8 +289,7 @@ const INTRO_PAGE_1 = [
   },
 
   {
-    text:
-      "This directory is current as of October 1, 2026.",
+    text: "This directory is current as of October 1, 2026.",
 
     size: 9.5,
 
@@ -388,8 +297,7 @@ const INTRO_PAGE_1 = [
   },
 
   {
-    text:
-      "This directory provides a list of MedCare Partners Health Plan of Texas’ current network providers for MedCare Classic (HMO), MedCare Focus (HMO C-SNP), and MedCare Choice (HMO C-SNP) in Harris County, Texas.",
+    text: "This directory provides a list of MedCare Partners Health Plan of Texas’ current network providers for MedCare Classic (HMO), MedCare Focus (HMO C-SNP), and MedCare Choice (HMO C-SNP) in Harris County, Texas.",
 
     size: 9.5,
 
@@ -397,8 +305,7 @@ const INTRO_PAGE_1 = [
   },
 
   {
-    text:
-      "To access MedCare Partners Health Plan of Texas’ online provider directory, you can visit www.mcpartnerstx.com/. For any questions about the information contained in this directory, please call our Member Services Department at 1-833-MCP-TX24 (1-833-627-8924), 8:00 am-8:00 pm seven days a week (except Thanksgiving and Christmas) from October 1 to March 31 and 8:00 am-8:00 pm, Monday through Friday (except holidays) from April 1 through September 30. TTY users should call TTY number 711.",
+    text: "To access MedCare Partners Health Plan of Texas’ online provider directory, you can visit www.mcpartnerstx.com/. For any questions about the information contained in this directory, please call our Member Services Department at 1-833-MCP-TX24 (1-833-627-8924), 8:00 am-8:00 pm seven days a week (except Thanksgiving and Christmas) from October 1 to March 31 and 8:00 am-8:00 pm, Monday through Friday (except holidays) from April 1 through September 30. TTY users should call TTY number 711.",
 
     size: 9.5,
 
@@ -406,8 +313,7 @@ const INTRO_PAGE_1 = [
   },
 
   {
-    text:
-      "If you request it, your request for hard copies of the provider directory remains until you leave MedCare Partners Health Plan of Texas or request that hard copies be discontinued.",
+    text: "If you request it, your request for hard copies of the provider directory remains until you leave MedCare Partners Health Plan of Texas or request that hard copies be discontinued.",
 
     size: 9.5,
 
@@ -415,8 +321,7 @@ const INTRO_PAGE_1 = [
   },
 
   {
-    text:
-      "You can get this information for free in other formats, such as large print, braille, or audio. Call our toll-free number at 1-833-MCP-TX24 (1-833-627-8924). TTY users should call 711.",
+    text: "You can get this information for free in other formats, such as large print, braille, or audio. Call our toll-free number at 1-833-MCP-TX24 (1-833-627-8924). TTY users should call 711.",
 
     size: 9.5,
 
@@ -424,8 +329,7 @@ const INTRO_PAGE_1 = [
   },
 
   {
-    text:
-      "This document is available for free in English, Spanish, and Vietnamese.",
+    text: "This document is available for free in English, Spanish, and Vietnamese.",
 
     size: 9.5,
 
@@ -433,8 +337,7 @@ const INTRO_PAGE_1 = [
   },
 
   {
-    text:
-      "Your request for the provider directory in an accessible format will be applied on a standing basis unless you request otherwise.",
+    text: "Your request for the provider directory in an accessible format will be applied on a standing basis unless you request otherwise.",
 
     size: 9.5,
 
@@ -442,8 +345,7 @@ const INTRO_PAGE_1 = [
   },
 
   {
-    text:
-      "H5767_ProvDir_C",
+    text: "H5767_ProvDir_C",
 
     size: 8.5,
 
@@ -459,8 +361,7 @@ const INTRO_PAGE_1 = [
 
 const INTRO_PAGE_2 = [
   {
-    text:
-      "Introduction",
+    text: "Introduction",
 
     size: 15,
 
@@ -470,8 +371,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "This directory provides a list of MedCare Partners Health Plan of Texas’ network providers.",
+    text: "This directory provides a list of MedCare Partners Health Plan of Texas’ network providers.",
 
     size: 9.2,
 
@@ -479,8 +379,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "You will have to choose one of our network providers listed in this directory to be your Primary Care Provider (PCP). Generally, you must get your health care services from your PCP. There are several types of providers that may serve as your PCP, and these include: Family Practice, General Practice, and Internal Medicine. The term “PCP” will be used throughout this directory.",
+    text: "You will have to choose one of our network providers listed in this directory to be your Primary Care Provider (PCP). Generally, you must get your health care services from your PCP. There are several types of providers that may serve as your PCP, and these include: Family Practice, General Practice, and Internal Medicine. The term “PCP” will be used throughout this directory.",
 
     size: 9.2,
 
@@ -488,8 +387,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "The network providers listed in this directory have agreed to provide you with your health care services. You may go to any of our network providers listed in this directory; however, some services may require a referral. For services requiring a referral, your PCP will provide the referral when needed. Your care is directed by your PCP, and they may not admit to all network hospitals or skilled nursing facilities, or they may not refer to all network providers. Before you receive any services, always check whether your doctors, facilities, and providers are in-network with MedCare Partners Health Plan of Texas. If you want to use a specific hospital, skilled nursing facility, or provider, call our Member Services to confirm that your doctor is in the network.",
+    text: "The network providers listed in this directory have agreed to provide you with your health care services. You may go to any of our network providers listed in this directory; however, some services may require a referral. For services requiring a referral, your PCP will provide the referral when needed. Your care is directed by your PCP, and they may not admit to all network hospitals or skilled nursing facilities, or they may not refer to all network providers. Before you receive any services, always check whether your doctors, facilities, and providers are in-network with MedCare Partners Health Plan of Texas. If you want to use a specific hospital, skilled nursing facility, or provider, call our Member Services to confirm that your doctor is in the network.",
 
     size: 9.2,
 
@@ -497,8 +395,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "If you choose to use providers who are not in MedCare Partners Health Plan of Texas’ network, you may incur higher costs. In some cases, you might receive a bill from a non-plan provider for the entire amount of your medical care. Do not pay this bill. Instead, please send us the bill along with any proof of payment you have made, and we will review it for determination.",
+    text: "If you choose to use providers who are not in MedCare Partners Health Plan of Texas’ network, you may incur higher costs. In some cases, you might receive a bill from a non-plan provider for the entire amount of your medical care. Do not pay this bill. Instead, please send us the bill along with any proof of payment you have made, and we will review it for determination.",
 
     size: 9.2,
 
@@ -506,8 +403,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "Mail your request for payment, along with the bills and receipts, to:",
+    text: "Mail your request for payment, along with the bills and receipts, to:",
 
     size: 9.2,
 
@@ -515,8 +411,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "MedCare Partners Health Plan of Texas\n11602 Bellaire Blvd\nSuite C/D\nHouston, TX 77072",
+    text: "MedCare Partners Health Plan of Texas\n11602 Bellaire Blvd\nSuite C/D\nHouston, TX 77072",
 
     size: 9.2,
 
@@ -524,8 +419,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "If we decide that your medical care is not covered or that you did not follow the required plan rules, we will deny payment and send you a letter explaining our decision and your rights to appeal.",
+    text: "If we decide that your medical care is not covered or that you did not follow the required plan rules, we will deny payment and send you a letter explaining our decision and your rights to appeal.",
 
     size: 9.2,
 
@@ -533,8 +427,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "You must use network providers except in emergency or urgent care situations or for out-of-area renal dialysis or other services. If you obtain routine care from out-of-network providers, neither Medicare nor MedCare Partners Health Plan of Texas will be responsible for the costs.",
+    text: "You must use network providers except in emergency or urgent care situations or for out-of-area renal dialysis or other services. If you obtain routine care from out-of-network providers, neither Medicare nor MedCare Partners Health Plan of Texas will be responsible for the costs.",
 
     size: 9.2,
 
@@ -542,8 +435,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "What is the service area for MedCare Partners Health Plan of Texas?",
+    text: "What is the service area for MedCare Partners Health Plan of Texas?",
 
     size: 11,
 
@@ -553,8 +445,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "The county in our service area is listed below.",
+    text: "The county in our service area is listed below.",
 
     size: 9.2,
 
@@ -562,8 +453,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "Harris County",
+    text: "Harris County",
 
     size: 9.2,
 
@@ -573,8 +463,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "How do you find MedCare Partners Health Plan of Texas providers that serve your area?",
+    text: "How do you find MedCare Partners Health Plan of Texas providers that serve your area?",
 
     size: 11,
 
@@ -584,8 +473,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "You can use this Provider Directory to find and choose a Primary Care Physician (PCP). PCPs are listed alphabetically by last name, organized by County and City. MedCare Partners Health Plan of Texas has included their areas of practice, such as Family Practice, General Practice, or Internal Medicine.",
+    text: "You can use this Provider Directory to find and choose a Primary Care Physician (PCP). PCPs are listed alphabetically by last name, organized by County and City. MedCare Partners Health Plan of Texas has included their areas of practice, such as Family Practice, General Practice, or Internal Medicine.",
 
     size: 9.2,
 
@@ -593,8 +481,7 @@ const INTRO_PAGE_2 = [
   },
 
   {
-    text:
-      "If you have questions about MedCare Partners Health Plan of Texas or require assistance in selecting a PCP, please call our Member Services Department at 1-833-MCP-TX24 (1-833-627-8924) from 8:00 am to 8:00 pm, seven days a week (except Thanksgiving and Christmas) from October 1 to March 31. From April 1 to September 30, we are open Monday to Friday (excluding holidays). TTY users can call 711. You can also visit www.mcpartnerstx.com/.",
+    text: "If you have questions about MedCare Partners Health Plan of Texas or require assistance in selecting a PCP, please call our Member Services Department at 1-833-MCP-TX24 (1-833-627-8924) from 8:00 am to 8:00 pm, seven days a week (except Thanksgiving and Christmas) from October 1 to March 31. From April 1 to September 30, we are open Monday to Friday (excluding holidays). TTY users can call 711. You can also visit www.mcpartnerstx.com/.",
 
     size: 9.2,
 
@@ -606,81 +493,38 @@ const INTRO_PAGE_2 = [
 // BASIC HELPERS
 // ============================================================
 
-function assertFileExists(
-  filePath,
-  label
-) {
+function assertFileExists(filePath, label) {
   if (!fs.existsSync(filePath)) {
-    throw new Error(
-      `${label} not found:\n${filePath}`
-    );
+    throw new Error(`${label} not found:\n${filePath}`);
   }
 }
 
-function clean(
-  value
-) {
-  if (
-    value === undefined ||
-    value === null
-  ) {
+function clean(value) {
+  if (value === undefined || value === null) {
     return "";
   }
 
   return String(value)
-    .replace(
-      /\r?\n/g,
-      " "
-    )
-    .replace(
-      /[\u2018\u2019]/g,
-      "'"
-    )
-    .replace(
-      /[\u201C\u201D]/g,
-      '"'
-    )
-    .replace(
-      /[\u2013\u2014]/g,
-      "-"
-    )
-    .replace(
-      /\u2026/g,
-      "..."
-    )
-    .replace(
-      /\u00A0/g,
-      " "
-    )
-    .replace(
-      /[^\x20-\x7E\xA0-\xFF]/g,
-      ""
-    )
-    .replace(
-      /\s+/g,
-      " "
-    )
+    .replace(/\r?\n/g, " ")
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2013\u2014]/g, "-")
+    .replace(/\u2026/g, "...")
+    .replace(/\u00A0/g, " ")
+    .replace(/[^\x20-\x7E\xA0-\xFF]/g, "")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
-function pick(
-  obj,
-  keys,
-  fallback = ""
-) {
+function pick(obj, keys, fallback = "") {
   if (!obj) {
     return fallback;
   }
 
   for (const key of keys) {
-    const value =
-      obj[key];
+    const value = obj[key];
 
-    if (
-      value !== undefined &&
-      value !== null &&
-      String(value).trim() !== ""
-    ) {
+    if (value !== undefined && value !== null && String(value).trim() !== "") {
       return value;
     }
   }
@@ -688,111 +532,47 @@ function pick(
   return fallback;
 }
 
-function uniqueStrings(
-  values
-) {
-  return [
-    ...new Set(
-      (values || [])
-        .map(clean)
-        .filter(Boolean)
-    ),
-  ];
+function uniqueStrings(values) {
+  return [...new Set((values || []).map(clean).filter(Boolean))];
 }
 
-function formatPhone(
-  value
-) {
-  const phone =
-    clean(value);
+function formatPhone(value) {
+  const phone = clean(value);
 
   if (!phone) {
     return "";
   }
 
-  const digits =
-    phone.replace(
-      /\D/g,
-      ""
-    );
+  const digits = phone.replace(/\D/g, "");
 
-  if (
-    digits.length === 10
-  ) {
-    return `(${digits.slice(
-      0,
-      3
-    )}) ${digits.slice(
-      3,
-      6
-    )}-${digits.slice(6)}`;
+  if (digits.length === 10) {
+    return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
   }
 
-  if (
-    digits.length === 11 &&
-    digits.startsWith("1")
-  ) {
-    return `(${digits.slice(
-      1,
-      4
-    )}) ${digits.slice(
-      4,
-      7
-    )}-${digits.slice(7)}`;
+  if (digits.length === 11 && digits.startsWith("1")) {
+    return `(${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
   }
 
   return phone;
 }
 
-function normalizeNpi(
-  value
-) {
-  return clean(value).replace(
-    /\D/g,
-    ""
-  );
+function normalizeNpi(value) {
+  return clean(value).replace(/\D/g, "");
 }
 
-function normalizeAccepting(
-  value
-) {
-  if (
-    value === undefined ||
-    value === null ||
-    value === ""
-  ) {
+function normalizeAccepting(value) {
+  if (value === undefined || value === null || value === "") {
     return "";
   }
 
-  const normalized =
-    clean(value).toLowerCase();
+  const normalized = clean(value).toLowerCase();
 
-  if (
-    [
-      "yes",
-      "true",
-      "y",
-      "1",
-      "accepting",
-      "open",
-    ].includes(
-      normalized
-    )
-  ) {
+  if (["yes", "true", "y", "1", "accepting", "open"].includes(normalized)) {
     return "Yes";
   }
 
   if (
-    [
-      "no",
-      "false",
-      "n",
-      "0",
-      "not accepting",
-      "closed",
-    ].includes(
-      normalized
-    )
+    ["no", "false", "n", "0", "not accepting", "closed"].includes(normalized)
   ) {
     return "No";
   }
@@ -805,18 +585,11 @@ function normalizeAccepting(
 // ============================================================
 
 async function getPCPsFromMongoDB() {
-  if (
-    !PCP ||
-    typeof PCP.find !== "function"
-  ) {
-    throw new Error(
-      `MongoDB model "${PCP.modelName}" is not available.`
-    );
+  if (!PCP || typeof PCP.find !== "function") {
+    throw new Error(`MongoDB model "${PCP.modelName}" is not available.`);
   }
-  const rows =await PCP.find({}).lean().exec();
-  console.log(
-    `PCP database rows: ${rows.length}`
-  );
+  const rows = await PCP.find({}).lean().exec();
+  console.log(`PCP database rows: ${rows.length}`);
   return rows;
 }
 
@@ -833,7 +606,7 @@ async function getSpecialistsFromMongoDB() {
 async function getFacilityProvidersFromMongoDB() {
   if (!FacilityProvider || typeof FacilityProvider.find !== "function") {
     throw new Error(
-      `MongoDB model "${FacilityProvider.modelName}" is not available.`
+      `MongoDB model "${FacilityProvider.modelName}" is not available.`,
     );
   }
 
@@ -846,131 +619,82 @@ async function getFacilityProvidersFromMongoDB() {
 // ADDRESS NORMALIZATION
 // ============================================================
 
-function normalizeAddress(
-  rawAddress
-) {
-  if (
-    !rawAddress ||
-    typeof rawAddress !==
-      "object"
-  ) {
+function normalizeAddress(rawAddress) {
+  if (!rawAddress || typeof rawAddress !== "object") {
     return null;
   }
 
   const address = {
-    address:
-      clean(
-        pick(
-          rawAddress,
-          [
-            "address",
-            "Address",
-            "street",
-            "Street",
-            "streetAddress",
-            "StreetAddress",
-            "addressLine1",
-            "AddressLine1",
-            "Address Line 1",
-            "address1",
-            "Address1",
-            "line1",
-          ]
-        )
-      ),
+    address: clean(
+      pick(rawAddress, [
+        "address",
+        "Address",
+        "street",
+        "Street",
+        "streetAddress",
+        "StreetAddress",
+        "addressLine1",
+        "AddressLine1",
+        "Address Line 1",
+        "address1",
+        "Address1",
+        "line1",
+      ]),
+    ),
 
-    address2:
-      clean(
-        pick(
-          rawAddress,
-          [
-            "address2",
-            "Address2",
-            "address_2",
-            "Address Line 2",
-            "Adress Line 2",
-            "addressLine2",
-            "AddressLine2",
-            "line2",
-            "suite",
-            "Suite",
-            "unit",
-            "Unit",
-          ]
-        )
-      ),
+    address2: clean(
+      pick(rawAddress, [
+        "address2",
+        "Address2",
+        "address_2",
+        "Address Line 2",
+        "Adress Line 2",
+        "addressLine2",
+        "AddressLine2",
+        "line2",
+        "suite",
+        "Suite",
+        "unit",
+        "Unit",
+      ]),
+    ),
 
-    city:
-      clean(
-        pick(
-          rawAddress,
-          [
-            "city",
-            "City",
-          ]
-        )
-      ),
+    city: clean(pick(rawAddress, ["city", "City"])),
 
-    state:
-      clean(
-        pick(
-          rawAddress,
-          [
-            "state",
-            "State",
-            "stateCode",
-            "StateCode",
-          ]
-        )
-      ),
+    state: clean(
+      pick(rawAddress, ["state", "State", "stateCode", "StateCode"]),
+    ),
 
-    county:
-      clean(
-        pick(
-          rawAddress,
-          [
-            "county",
-            "County",
-            "countyName",
-            "CountyName",
-          ]
-        )
-      ),
+    county: clean(
+      pick(rawAddress, ["county", "County", "countyName", "CountyName"]),
+    ),
 
-    zip:
-      clean(
-        pick(
-          rawAddress,
-          [
-            "zip",
-            "Zip",
-            "ZIP",
-            "zipCode",
-            "ZipCode",
-            "Zip Code",
-            "postalCode",
-            "PostalCode",
-          ]
-        )
-      ),
+    zip: clean(
+      pick(rawAddress, [
+        "zip",
+        "Zip",
+        "ZIP",
+        "zipCode",
+        "ZipCode",
+        "Zip Code",
+        "postalCode",
+        "PostalCode",
+      ]),
+    ),
 
-    phone:
-      formatPhone(
-        pick(
-          rawAddress,
-          [
-            "phone",
-            "Phone",
-            "phoneNumber",
-            "PhoneNumber",
-            "Phone Number",
-            "telephone",
-            "Telephone",
-            "primaryPhone",
-            "PrimaryPhone",
-          ]
-        )
-      ),
+    phone: formatPhone(
+      pick(rawAddress, [
+        "phone",
+        "Phone",
+        "phoneNumber",
+        "PhoneNumber",
+        "Phone Number",
+        "telephone",
+        "Telephone",
+        "primaryPhone",
+        "PrimaryPhone",
+      ]),
+    ),
   };
 
   if (
@@ -990,37 +714,25 @@ function normalizeAddress(
   return address;
 }
 
-function collectRawAddresses(
-  provider
-) {
+function collectRawAddresses(provider) {
   const addresses = [];
 
   // ----------------------------------------------------------
   // Direct addresses array
   // ----------------------------------------------------------
 
-  const directAddresses =
-    [
-      provider.addresses,
-      provider.Addresses,
-      provider.locations,
-      provider.Locations,
-      provider.practices,
-      provider.Practices,
-    ];
+  const directAddresses = [
+    provider.addresses,
+    provider.Addresses,
+    provider.locations,
+    provider.Locations,
+    provider.practices,
+    provider.Practices,
+  ];
 
-  for (
-    const collection of
-      directAddresses
-  ) {
-    if (
-      Array.isArray(
-        collection
-      )
-    ) {
-      addresses.push(
-        ...collection
-      );
+  for (const collection of directAddresses) {
+    if (Array.isArray(collection)) {
+      addresses.push(...collection);
     }
   }
 
@@ -1028,51 +740,28 @@ function collectRawAddresses(
   // Nested provider locations
   // ----------------------------------------------------------
 
-  if (
-    provider.location &&
-    typeof provider.location ===
-      "object"
-  ) {
-    addresses.push(
-      provider.location
-    );
+  if (provider.location && typeof provider.location === "object") {
+    addresses.push(provider.location);
   }
 
-  if (
-    provider.Location &&
-    typeof provider.Location ===
-      "object"
-  ) {
-    addresses.push(
-      provider.Location
-    );
+  if (provider.Location && typeof provider.Location === "object") {
+    addresses.push(provider.Location);
   }
 
   // ----------------------------------------------------------
   // Flat MongoDB document
   // ----------------------------------------------------------
 
-  addresses.push(
-    provider
-  );
+  addresses.push(provider);
 
   return addresses;
 }
 
-function dedupeAddresses(
-  addresses
-) {
-  const map =
-    new Map();
+function dedupeAddresses(addresses) {
+  const map = new Map();
 
-  for (
-    const rawAddress of
-      addresses || []
-  ) {
-    const address =
-      normalizeAddress(
-        rawAddress
-      );
+  for (const rawAddress of addresses || []) {
+    const address = normalizeAddress(rawAddress);
 
     if (!address) {
       continue;
@@ -1086,255 +775,164 @@ function dedupeAddresses(
       address.county,
       address.zip,
     ]
-      .map(
-        (value) =>
-          clean(value)
-            .toLowerCase()
-      )
+      .map((value) => clean(value).toLowerCase())
       .join("|");
 
-    if (
-      !map.has(key)
-    ) {
-      map.set(
-        key,
-        address
-      );
+    if (!map.has(key)) {
+      map.set(key, address);
     } else {
-      const existing =
-        map.get(key);
+      const existing = map.get(key);
 
-      if (
-        !existing.phone &&
-        address.phone
-      ) {
-        existing.phone =
-          address.phone;
+      if (!existing.phone && address.phone) {
+        existing.phone = address.phone;
       }
 
-      if (
-        !existing.county &&
-        address.county
-      ) {
-        existing.county =
-          address.county;
+      if (!existing.county && address.county) {
+        existing.county = address.county;
       }
     }
   }
 
-  return [
-    ...map.values(),
-  ];
+  return [...map.values()];
 }
 
 // ============================================================
 // PCP NORMALIZATION FROM MONGODB
 // ============================================================
 
-function normalizeMongoPCP(
-  row
-) {
+function normalizeMongoPCP(row) {
   if (!row) {
     return null;
   }
 
-  const npi =
-    normalizeNpi(
-      pick(
-        row,
-        [
-          "NPI",
-          "npi",
-          "Npi",
-        ]
-      )
-    );
+  const npi = normalizeNpi(pick(row, ["NPI", "npi", "Npi"]));
 
-  const firstName =
-    clean(
-      pick(
-        row,
-        [
-          "First Name",
-          "FirstName",
-          "firstName",
-          "first_name",
-          "firstname",
-        ]
-      )
-    );
+  const firstName = clean(
+    pick(row, [
+      "First Name",
+      "FirstName",
+      "firstName",
+      "first_name",
+      "firstname",
+    ]),
+  );
 
-  const lastName =
-    clean(
-      pick(
-        row,
-        [
-          "Last Name",
-          "LastName",
-          "lastName",
-          "last_name",
-          "lastname",
-        ]
-      )
-    );
+  const lastName = clean(
+    pick(row, ["Last Name", "LastName", "lastName", "last_name", "lastname"]),
+  );
 
-  const entityName =
-    clean(
-      pick(
-        row,
-        [
-          "Provider_Entity_Name",
-          "Provider Entity Name",
-          "providerEntityName",
-          "ProviderEntityName",
-          "entityName",
-          "providerName",
-          "ProviderName",
-          "name",
-          "Name",
-        ]
-      )
-    );
+  const entityName = clean(
+    pick(row, [
+      "Provider_Entity_Name",
+      "Provider Entity Name",
+      "providerEntityName",
+      "ProviderEntityName",
+      "entityName",
+      "providerName",
+      "ProviderName",
+      "name",
+      "Name",
+    ]),
+  );
 
   const providerName =
-  [
-    firstName,
-    lastName,
-  ]
-    .filter(Boolean)
-    .join(" ") || entityName;
+    [firstName, lastName].filter(Boolean).join(" ") || entityName;
 
-  const addresses =
-    dedupeAddresses(
-      collectRawAddresses(
-        row
-      )
-    );
+  const addresses = dedupeAddresses(collectRawAddresses(row));
 
-  const accepting =
-    normalizeAccepting(
-      pick(
-        row,
-        [
-          "Accepting New Patients",
-          "AcceptingNewPatients",
-          "acceptingNewPatients",
-          "accepting_new_patients",
-          "accepting",
-          "Accepting",
-        ]
-      )
-    );
+  const accepting = normalizeAccepting(
+    pick(row, [
+      "Accepting New Patients",
+      "AcceptingNewPatients",
+      "acceptingNewPatients",
+      "accepting_new_patients",
+      "accepting",
+      "Accepting",
+    ]),
+  );
 
-  const languages =
-    uniqueStrings(
-      [
-        pick(
-          row,
-          [
-            "languages",
-            "Languages",
-            "language",
-            "Language",
-            "Cultural/Linguistic Capabilities",
-            "Cultural Linguistic Capabilities",
-            "culturalLinguisticCapabilities",
-          ]
-        ),
-      ]
-    );
+  const languages = uniqueStrings([
+    pick(row, [
+      "languages",
+      "Languages",
+      "language",
+      "Language",
+      "Cultural/Linguistic Capabilities",
+      "Cultural Linguistic Capabilities",
+      "culturalLinguisticCapabilities",
+    ]),
+  ]);
 
   const provider = {
     npi,
-    type:
-      "Individual",
-    name:
-      providerName,
+    type: "Individual",
+    name: providerName,
     firstName,
     lastName,
-    degree:
-      clean(
-        pick(
-          row,
-          [
-            "Degree",
-            "degree",
-          ]
-        )
-      ),
-    providerEntityName:
-      entityName,
-    providerTin:
-      clean(
-        pick(
-          row,
-          [
-            "Provider_TIN",
-            "Provider TIN",
-            "ProviderTIN",
-            "providerTin",
-            "provider_tin",
-          ]
-        )
-      ),
+    degree: clean(pick(row, ["Degree", "degree"])),
+    providerEntityName: entityName,
+    providerTin: clean(
+      pick(row, [
+        "Provider_TIN",
+        "Provider TIN",
+        "ProviderTIN",
+        "providerTin",
+        "provider_tin",
+      ]),
+    ),
 
-    providerId:
-      clean(
-        pick(
-          row,
-          [
-            "Provider_ID",
-            "Provider ID",
-            "ProviderId",
-            "providerId",
-            "provider_id",
-          ]
-        )
-      ),
+    providerId: clean(
+      pick(row, [
+        "mcpProviderId",
+        "MCP Provider ID",
+        "mcp_provider_id",
+        "Provider_ID",
+        "Provider ID",
+        "ProviderId",
+        "providerId",
+        "provider_id",
+      ]),
+    ),
 
-    practiceId:
-      clean(
-        pick(
-          row,
-          [
-            "Practice_ID",
-            "Practice ID",
-            "PracticeId",
-            "practiceId",
-            "practice_id",
-          ]
-        )
-      ),
+    practiceId: clean(
+      pick(row, [
+        "Practice_ID",
+        "Practice ID",
+        "PracticeId",
+        "practiceId",
+        "practice_id",
+      ]),
+    ),
 
-    locationId:
-      clean(
-        pick(
-          row,
-          [
-            "Location_ID",
-            "Location ID",
-            "LocationId",
-            "locationId",
-            "location_id",
-          ]
-        )
-      ),
+    groupId: clean(pick(row, ["groupId", "Group ID", "group_id"])),
+    mcpProviderId: clean(
+      pick(row, [
+        "mcpProviderId",
+        "MCP Provider ID",
+        "mcp_provider_id",
+        "providerId",
+        "Provider ID",
+      ]),
+    ),
+
+    locationId: clean(
+      pick(row, [
+        "Location_ID",
+        "Location ID",
+        "LocationId",
+        "locationId",
+        "location_id",
+      ]),
+    ),
     languages,
     accepting,
-    specialties: [
-      "Primary Care",
-    ],
+    specialties: ["Primary Care"],
     specialtyCodes: [],
     addresses,
-    directoryType:
-      "Primary Care Providers (PCPs)",
+    directoryType: "Primary Care Providers (PCPs)",
   };
 
-  if (
-    !provider.name &&
-    !provider.npi &&
-    !provider.addresses.length
-  ) {
+  if (!provider.name && !provider.npi && !provider.addresses.length) {
     return null;
   }
 
@@ -1345,16 +943,10 @@ function normalizeMongoPCP(
 // BUILD PCP ENTRIES FROM MONGODB ROWS
 // ============================================================
 
-function buildPCPsFromMongoRows(
-  rows
-) {
-  const result = rows
-    .map(normalizeMongoPCP)
-    .filter(Boolean);
+function buildPCPsFromMongoRows(rows) {
+  const result = rows.map(normalizeMongoPCP).filter(Boolean);
 
-  console.log(
-    `PCP entries from MongoDB: ${result.length}`
-  );
+  console.log(`PCP entries from MongoDB: ${result.length}`);
   return result;
 }
 
@@ -1362,27 +954,35 @@ function buildPCPsFromMongoRows(
 // SPECIALIST NORMALIZATION
 // ============================================================
 
-function normalizeMongoSpecialist(
-  provider
-) {
+function normalizeMongoSpecialist(provider) {
   if (!provider) return null;
 
   const name = provider.name || {};
-  const fullName = [name.prefix, name.first, name.middle, name.last, name.suffix]
+  const fullName = [
+    name.prefix,
+    name.first,
+    name.middle,
+    name.last,
+    name.suffix,
+  ]
     .map(clean)
     .filter(Boolean)
     .join(" ");
   const rawSpecialties = uniqueStrings([
-    ...(Array.isArray(provider.specialty) ? provider.specialty : [provider.specialty]),
+    ...(Array.isArray(provider.specialty)
+      ? provider.specialty
+      : [provider.specialty]),
     provider.primarySpecialty,
   ]).filter((value) => !["SPC", "PCP"].includes(value.toUpperCase()));
   const specialtyCodes = uniqueStrings([
     ...rawSpecialties.filter((value) => PROVIDER_CONFIG.SPECIALTY_MAP[value]),
     provider.specialistCode,
   ]).filter((value) => PROVIDER_CONFIG.SPECIALTY_MAP[value]);
-  const specialties = uniqueStrings(rawSpecialties.map((value) =>
-    PROVIDER_CONFIG.SPECIALTY_MAP[value] || value
-  ));
+  const specialties = uniqueStrings(
+    rawSpecialties.map(
+      (value) => PROVIDER_CONFIG.SPECIALTY_MAP[value] || value,
+    ),
+  );
   const address = provider.address || {};
 
   return {
@@ -1391,12 +991,16 @@ function normalizeMongoSpecialist(
     name: fullName || clean(provider.providerName),
     firstName: clean(name.first),
     lastName: clean(name.last),
-    languages: uniqueStrings(Array.isArray(provider.languages) ? provider.languages : []),
+    languages: uniqueStrings(
+      Array.isArray(provider.languages) ? provider.languages : [],
+    ),
     specialties,
     specialtyCodes,
     accepting: normalizeAccepting(provider.accepting),
     addresses: dedupeAddresses([address]),
     medicalGroup: clean(provider.groupName),
+    groupId: clean(provider.groupId),
+    mcpProviderId: clean(provider.mcpProviderId),
     directoryType: "Specialists",
   };
 }
@@ -1405,9 +1009,7 @@ function normalizeMongoSpecialist(
 // FACILITY NORMALIZATION
 // ============================================================
 
-function normalizeFacility(
-  facility
-) {
+function normalizeFacility(facility) {
   if (!facility) return null;
 
   const primarySpecialty = clean(facility.primarySpecialty);
@@ -1418,16 +1020,20 @@ function normalizeFacility(
     facilityType: clean(facility.facilityType),
     contractYear: clean(facility.contractYear),
     primarySpecialtyCode: clean(facility.primarySpecialtyCode),
-    languages: uniqueStrings(Array.isArray(facility.languages) ? facility.languages : []),
+    languages: uniqueStrings(
+      Array.isArray(facility.languages) ? facility.languages : [],
+    ),
     specialties: uniqueStrings([facility.secondarySpeciality]),
-    addresses: dedupeAddresses([{
-      address: clean(facility.address),
-      address2: "",
-      city: clean(facility.city),
-      state: clean(facility.state),
-      zip: clean(facility.zip),
-      phone: clean(facility.phone),
-    }]),
+    addresses: dedupeAddresses([
+      {
+        address: clean(facility.address),
+        address2: "",
+        city: clean(facility.city),
+        state: clean(facility.state),
+        zip: clean(facility.zip),
+        phone: clean(facility.phone),
+      },
+    ]),
     directoryType: primarySpecialty || "Facilities",
   };
 }
@@ -1436,19 +1042,10 @@ function normalizeFacility(
 // LOCATION GROUPING
 // ============================================================
 
-function getProviderLocations(
-  provider
-) {
-  const addresses =
-    Array.isArray(
-      provider.addresses
-    )
-      ? provider.addresses
-      : [];
+function getProviderLocations(provider) {
+  const addresses = Array.isArray(provider.addresses) ? provider.addresses : [];
 
-  if (
-    !addresses.length
-  ) {
+  if (!addresses.length) {
     return [
       {
         state: "",
@@ -1460,63 +1057,38 @@ function getProviderLocations(
     ];
   }
 
-  const map =
-    new Map();
+  const map = new Map();
 
-  for (
-    const address of
-      addresses
-  ) {
-    const key = [
-      address.state,
-      address.county,
-      address.city,
-      address.zip,
-    ]
+  for (const address of addresses) {
+    const key = [address.state, address.county, address.city, address.zip]
       .map(clean)
       .join("|");
 
-    if (
-      !map.has(key)
-    ) {
-      map.set(
-        key,
-        {
-          state:
-            address.state,
+    if (!map.has(key)) {
+      map.set(key, {
+        state: address.state,
 
-          county:
-            address.county,
+        county: address.county,
 
-          city:
-            address.city,
+        city: address.city,
 
-          zip:
-            address.zip,
+        zip: address.zip,
 
-          addresses: [],
-        }
-      );
+        addresses: [],
+      });
     }
 
-    map
-      .get(key)
-      .addresses
-      .push(address);
+    map.get(key).addresses.push(address);
   }
 
-  return [
-    ...map.values(),
-  ];
+  return [...map.values()];
 }
 
 // ============================================================
 // SORTING
 // ============================================================
 
-function getSortLocation(
-  provider
-) {
+function getSortLocation(provider) {
   return (
     provider.addresses?.[0] || {
       state: "",
@@ -1527,225 +1099,111 @@ function getSortLocation(
   );
 }
 
-function buildGroups(
-  pcpProviders,
-  specialists,
-  facilities
-) {
-  const groups =
-    new Map();
+function buildGroups(pcpProviders, specialists, facilities) {
+  const groups = new Map();
 
-  function add(
-    provider
-  ) {
-    const section =
-      provider.directoryType;
+  function add(provider) {
+    const section = provider.directoryType;
 
-    if (
-      !groups.has(
-        section
-      )
-    ) {
-      groups.set(
-        section,
-        []
-      );
+    if (!groups.has(section)) {
+      groups.set(section, []);
     }
 
-    groups
-      .get(section)
-      .push(provider);
+    groups.get(section).push(provider);
   }
 
   /*
    * PCPs are ONLY from MongoDB.
    */
-  pcpProviders.forEach(
-    add
-  );
+  pcpProviders.forEach(add);
 
   /*
    * Specialists are ONLY from JSON.
    */
-  specialists.forEach(
-    add
-  );
+  specialists.forEach(add);
 
   /*
    * Facilities are grouped under their primary specialty.
    */
-  facilities.forEach(
-    add
-  );
+  facilities.forEach(add);
 
-  const sections =
-    [
-      ...groups.keys(),
-    ].sort(
-      (a, b) => {
-        const rank = (section) =>
-          section === "Primary Care Providers (PCPs)" ? 0
-            : section === "Specialists" ? 1
-              : 2;
-        return rank(a) - rank(b) || a.localeCompare(b);
-      }
-    );
+  const sections = [...groups.keys()].sort((a, b) => {
+    const rank = (section) =>
+      section === "Primary Care Providers (PCPs)"
+        ? 0
+        : section === "Specialists"
+          ? 1
+          : 2;
+    return rank(a) - rank(b) || a.localeCompare(b);
+  });
 
-  for (
-    const section of
-      sections
-  ) {
-    groups
-      .get(section)
-      .sort(
-        (a, b) => {
-          /*
-           * Specialists:
-           * specialty first.
-           */
-          if (
-            section ===
-            "Specialists"
-          ) {
-            const specialtyA =
-              a.specialties
-                ?.join(", ") ||
-              "";
+  for (const section of sections) {
+    groups.get(section).sort((a, b) => {
+      /*
+       * Specialists:
+       * specialty first.
+       */
+      if (section === "Specialists") {
+        const specialtyA = a.specialties?.join(", ") || "";
 
-            const specialtyB =
-              b.specialties
-                ?.join(", ") ||
-              "";
+        const specialtyB = b.specialties?.join(", ") || "";
 
-            const specialtyCompare =
-              specialtyA.localeCompare(
-                specialtyB
-              );
+        const specialtyCompare = specialtyA.localeCompare(specialtyB);
 
-            if (
-              specialtyCompare !==
-              0
-            ) {
-              return specialtyCompare;
-            }
-          }
-
-          /*
-           * PCPs and Specialists:
-           * last name first.
-           */
-          if (
-            section ===
-              "Primary Care Providers (PCPs)" ||
-            section ===
-              "Specialists"
-          ) {
-            const lastNameA =
-              clean(
-                a.lastName
-              );
-
-            const lastNameB =
-              clean(
-                b.lastName
-              );
-
-            const lastNameCompare =
-              lastNameA.localeCompare(
-                lastNameB
-              );
-
-            if (
-              lastNameCompare !==
-              0
-            ) {
-              return lastNameCompare;
-            }
-          }
-
-          const aa =
-            getSortLocation(
-              a
-            );
-
-          const bb =
-            getSortLocation(
-              b
-            );
-
-          const state =
-            clean(
-              aa.state
-            ).localeCompare(
-              clean(
-                bb.state
-              )
-            );
-
-          if (
-            state !==
-            0
-          ) {
-            return state;
-          }
-
-          const county =
-            clean(
-              aa.county
-            ).localeCompare(
-              clean(
-                bb.county
-              )
-            );
-
-          if (
-            county !==
-            0
-          ) {
-            return county;
-          }
-
-          const city =
-            clean(
-              aa.city
-            ).localeCompare(
-              clean(
-                bb.city
-              )
-            );
-
-          if (
-            city !==
-            0
-          ) {
-            return city;
-          }
-
-          const zip =
-            clean(
-              aa.zip
-            ).localeCompare(
-              clean(
-                bb.zip
-              )
-            );
-
-          if (
-            zip !==
-            0
-          ) {
-            return zip;
-          }
-
-          return clean(
-            a.name
-          ).localeCompare(
-            clean(
-              b.name
-            )
-          );
+        if (specialtyCompare !== 0) {
+          return specialtyCompare;
         }
-      );
+      }
+
+      /*
+       * PCPs and Specialists:
+       * last name first.
+       */
+      if (
+        section === "Primary Care Providers (PCPs)" ||
+        section === "Specialists"
+      ) {
+        const lastNameA = clean(a.lastName);
+
+        const lastNameB = clean(b.lastName);
+
+        const lastNameCompare = lastNameA.localeCompare(lastNameB);
+
+        if (lastNameCompare !== 0) {
+          return lastNameCompare;
+        }
+      }
+
+      const aa = getSortLocation(a);
+
+      const bb = getSortLocation(b);
+
+      const state = clean(aa.state).localeCompare(clean(bb.state));
+
+      if (state !== 0) {
+        return state;
+      }
+
+      const county = clean(aa.county).localeCompare(clean(bb.county));
+
+      if (county !== 0) {
+        return county;
+      }
+
+      const city = clean(aa.city).localeCompare(clean(bb.city));
+
+      if (city !== 0) {
+        return city;
+      }
+
+      const zip = clean(aa.zip).localeCompare(clean(bb.zip));
+
+      if (zip !== 0) {
+        return zip;
+      }
+
+      return clean(a.name).localeCompare(clean(b.name));
+    });
   }
 
   return {
@@ -1758,109 +1216,59 @@ function buildGroups(
 // TEXT WRAPPING
 // ============================================================
 
-function wrapText(
-  text,
-  font,
-  size,
-  maxWidth
-) {
-  const normalized =
-    String(text || "")
-      .trim();
+function wrapText(text, font, size, maxWidth) {
+  const normalized = String(text || "").trim();
 
   if (!normalized) {
     return [];
   }
 
-  const words =
-    normalized.split(
-      /\s+/
-    );
+  const words = normalized.split(/\s+/);
 
   const lines = [];
 
-  let current =
-    "";
+  let current = "";
 
-  for (
-    const word of
-      words
-  ) {
-    const test =
-      current
-        ? `${current} ${word}`
-        : word;
+  for (const word of words) {
+    const test = current ? `${current} ${word}` : word;
 
-    if (
-      font.widthOfTextAtSize(
-        test,
-        size
-      ) <=
-      maxWidth
-    ) {
-      current =
-        test;
+    if (font.widthOfTextAtSize(test, size) <= maxWidth) {
+      current = test;
     } else {
       if (current) {
-        lines.push(
-          current
-        );
+        lines.push(current);
       }
 
       /*
        * Protect against a single
        * very long word.
        */
-      if (
-        font.widthOfTextAtSize(
-          word,
-          size
-        ) >
-        maxWidth
-      ) {
-        let part =
-          "";
+      if (font.widthOfTextAtSize(word, size) > maxWidth) {
+        let part = "";
 
-        for (
-          const char of
-            word
-        ) {
-          const testPart =
-            part + char;
+        for (const char of word) {
+          const testPart = part + char;
 
-          if (
-            font.widthOfTextAtSize(
-              testPart,
-              size
-            ) <=
-            maxWidth
-          ) {
-            part =
-              testPart;
+          if (font.widthOfTextAtSize(testPart, size) <= maxWidth) {
+            part = testPart;
           } else {
             if (part) {
-              lines.push(
-                part
-              );
+              lines.push(part);
             }
 
             part = char;
           }
         }
 
-        current =
-          part;
+        current = part;
       } else {
-        current =
-          word;
+        current = word;
       }
     }
   }
 
   if (current) {
-    lines.push(
-      current
-    );
+    lines.push(current);
   }
 
   return lines;
@@ -1870,60 +1278,40 @@ function wrapText(
 // LOCATION HEADER
 // ============================================================
 
-function getLocationHeaderLines(
-  location,
-  fonts,
-  columnWidth
-) {
-  const result =
-    [];
+function getLocationHeaderLines(location, fonts, columnWidth) {
+  const result = [];
 
   const values = [
     location.state,
 
-    location.county
-      ? `${location.county} County`
-      : "",
+    location.county ? `${location.county} County` : "",
 
     location.city,
 
     location.zip,
   ];
 
-  for (
-    const value of
-      values
-  ) {
-    if (
-      !clean(value)
-    ) {
+  for (const value of values) {
+    if (!clean(value)) {
       continue;
     }
 
-    const wrapped =
-      wrapText(
-        value,
-        fonts.bold,
-        CONFIG.LOCATION_HEADING_SIZE,
-        columnWidth
-      );
+    const wrapped = wrapText(
+      value,
+      fonts.bold,
+      CONFIG.LOCATION_HEADING_SIZE,
+      columnWidth,
+    );
 
-    for (
-      const line of
-        wrapped
-    ) {
+    for (const line of wrapped) {
       result.push({
-        text:
-          line,
+        text: line,
 
-        font:
-          fonts.bold,
+        font: fonts.bold,
 
-        size:
-          CONFIG.LOCATION_HEADING_SIZE,
+        size: CONFIG.LOCATION_HEADING_SIZE,
 
-        gapAfter:
-          2,
+        gapAfter: 2,
       });
     }
   }
@@ -1935,83 +1323,75 @@ function getLocationHeaderLines(
 // PROVIDER CONTENT
 // ============================================================
 
-function getProviderLines(
-  provider,
-  location,
-  fonts,
-  columnWidth
-) {
-  const lines =
-    [];
+function getProviderLines(provider, location, fonts, columnWidth) {
+  const lines = [];
 
   /*
    * Specialist type comes first.
    */
   if (
-    provider.directoryType ===
-      "Specialists" &&
+    provider.directoryType === "Specialists" &&
     provider.specialties?.length
   ) {
     lines.push({
-      value:
-        provider.specialties.join(
-          ", "
-        ),
+      value: provider.specialties.join(", "),
 
-      font:
-        fonts.bold,
+      font: fonts.bold,
 
-      size:
-        CONFIG.DETAIL_SIZE,
+      size: CONFIG.DETAIL_SIZE,
 
-      gapAfter:
-        2,
+      gapAfter: 2,
     });
   }
 
   /*
    * Hospital specialty/type.
    */
-  if (
-    provider.type === "Facility" &&
-    provider.specialties?.length
-  ) {
+  if (provider.type === "Facility" && provider.specialties?.length) {
     lines.push({
-      value:
-        provider.specialties.join(
-          ", "
-        ),
+      value: provider.specialties.join(", "),
 
-      font:
-        fonts.bold,
+      font: fonts.bold,
 
-      size:
-        CONFIG.DETAIL_SIZE,
+      size: CONFIG.DETAIL_SIZE,
 
-      gapAfter:
-        2,
+      gapAfter: 2,
     });
   }
 
   /*
    * Provider / hospital name.
    */
-  if (
-    provider.name
-  ) {
+  if (provider.name) {
     lines.push({
-      value:
-        provider.name,
+      value: provider.name,
 
-      font:
-        fonts.bold,
+      font: fonts.bold,
 
-      size:
-        CONFIG.NAME_SIZE,
+      size: CONFIG.NAME_SIZE,
 
-      gapAfter:
-        2.5,
+      gapAfter: 2.5,
     });
+  }
+
+  if (
+    provider.directoryType === "Primary Care Providers (PCPs)" ||
+    provider.directoryType === "Specialists"
+  ) {
+    lines.push(
+      {
+        value: `Group ID: ${clean(provider.groupId) || "N/A"}`,
+        font: fonts.font,
+        size: CONFIG.DETAIL_SIZE,
+        gapAfter: 2,
+      },
+      {
+        value: `MCP Provider ID: ${clean(provider.mcpProviderId) || "N/A"}`,
+        font: fonts.font,
+        size: CONFIG.DETAIL_SIZE,
+        gapAfter: 2,
+      },
+    );
   }
 
   if (provider.type === "Facility") {
@@ -2033,22 +1413,17 @@ function getProviderLines(
    * PCP accepting status.
    */
   if (
-    provider.directoryType ===
-      "Primary Care Providers (PCPs)" &&
+    provider.directoryType === "Primary Care Providers (PCPs)" &&
     provider.accepting
   ) {
     lines.push({
-      value:
-        `Accepting New Patients? ${provider.accepting}`,
+      value: `Accepting New Patients? ${provider.accepting}`,
 
-      font:
-        fonts.font,
+      font: fonts.font,
 
-      size:
-        CONFIG.DETAIL_SIZE,
+      size: CONFIG.DETAIL_SIZE,
 
-      gapAfter:
-        2,
+      gapAfter: 2,
     });
   }
 
@@ -2056,259 +1431,150 @@ function getProviderLines(
    * Degree.
    */
   if (
-    provider.directoryType ===
-      "Primary Care Providers (PCPs)" &&
+    provider.directoryType === "Primary Care Providers (PCPs)" &&
     provider.degree
   ) {
     lines.push({
-      value:
-        `Degree: ${provider.degree}`,
+      value: `Degree: ${provider.degree}`,
 
-      font:
-        fonts.font,
+      font: fonts.font,
 
-      size:
-        CONFIG.DETAIL_SIZE,
+      size: CONFIG.DETAIL_SIZE,
 
-      gapAfter:
-        2,
+      gapAfter: 2,
     });
   }
 
   /*
    * Addresses.
    */
-  const addresses =
-    location.addresses ||
-    [];
+  const addresses = location.addresses || [];
 
-  for (
-    const address of
-      addresses
-  ) {
-    const street =
-      [
-        address.address,
-        address.address2,
-      ]
-        .filter(Boolean)
-        .join(", ");
+  for (const address of addresses) {
+    const street = [address.address, address.address2]
+      .filter(Boolean)
+      .join(", ");
 
     if (street) {
       lines.push({
-        value:
-          street,
+        value: street,
 
-        font:
-          fonts.font,
+        font: fonts.font,
 
-        size:
-          CONFIG.DETAIL_SIZE,
+        size: CONFIG.DETAIL_SIZE,
 
-        gapAfter:
-          1.5,
+        gapAfter: 1.5,
       });
     }
 
-    const cityStateZip =
-      [
-        address.city,
-        address.state,
-        address.zip,
-      ]
-        .filter(Boolean)
-        .join(", ");
+    const cityStateZip = [address.city, address.state, address.zip]
+      .filter(Boolean)
+      .join(", ");
 
     if (cityStateZip) {
       lines.push({
-        value:
-          cityStateZip,
+        value: cityStateZip,
 
-        font:
-          fonts.font,
+        font: fonts.font,
 
-        size:
-          CONFIG.DETAIL_SIZE,
+        size: CONFIG.DETAIL_SIZE,
 
-        gapAfter:
-          1.5,
+        gapAfter: 1.5,
       });
     }
 
-    if (
-      address.phone
-    ) {
-      lines.push({
-        value:
-          address.phone,
-
-        font:
-          fonts.font,
-
-        size:
-          CONFIG.DETAIL_SIZE,
-
-        gapAfter:
-          2,
-      });
-    }
   }
 
   /*
    * Languages.
    */
-  if (
-    provider.languages?.length
-  ) {
-    lines.push({
-      value:
-        `Languages: ${provider.languages.join(
-          ", "
-        )}`,
-
-      font:
-        fonts.font,
-
-      size:
-        CONFIG.DETAIL_SIZE,
-
-      gapAfter:
-        2,
-    });
-  }
+  // Keep these directory fields in the same order for every provider type.
+  // A missing value is represented by the label with an empty value.
+  const languageValue = Array.isArray(provider.languages)
+    ? provider.languages.join(", ")
+    : clean(provider.languages);
+  const languages = languageValue || "English";
+  lines.push({
+    value: `Phone: ${addresses.map((address) => clean(address.phone)).filter(Boolean).join(", ")}`,
+    font: fonts.font,
+    size: CONFIG.DETAIL_SIZE,
+    gapAfter: 2,
+  });
+  lines.push({
+    value: `Languages: ${languages}`,
+    font: fonts.font,
+    size: CONFIG.DETAIL_SIZE,
+    gapAfter: 2,
+  });
 
   /*
    * Optional fields.
    */
-  if (
-    provider.website
-  ) {
+  if (provider.website) {
     lines.push({
-      value:
-        `Website: ${provider.website}`,
+      value: `Website: ${provider.website}`,
 
-      font:
-        fonts.font,
+      font: fonts.font,
 
-      size:
-        CONFIG.DETAIL_SIZE,
+      size: CONFIG.DETAIL_SIZE,
 
-      gapAfter:
-        1.5,
+      gapAfter: 1.5,
     });
   }
 
-  if (
-    provider.email
-  ) {
+  if (provider.email) {
     lines.push({
-      value:
-        `Email: ${provider.email}`,
+      value: `Email: ${provider.email}`,
 
-      font:
-        fonts.font,
+      font: fonts.font,
 
-      size:
-        CONFIG.DETAIL_SIZE,
+      size: CONFIG.DETAIL_SIZE,
 
-      gapAfter:
-        1.5,
+      gapAfter: 1.5,
     });
   }
 
-  if (
-    provider.medicalGroup
-  ) {
+  if (provider.telehealth) {
     lines.push({
-      value:
-        `Medical Group: ${provider.medicalGroup}`,
+      value: `Telehealth: ${provider.telehealth}`,
 
-      font:
-        fonts.font,
+      font: fonts.font,
 
-      size:
-        CONFIG.DETAIL_SIZE,
+      size: CONFIG.DETAIL_SIZE,
 
-      gapAfter:
-        1.5,
+      gapAfter: 1.5,
     });
   }
 
-  if (
-    provider.telehealth
-  ) {
+  if (provider.oudExpertise) {
     lines.push({
-      value:
-        `Telehealth: ${provider.telehealth}`,
+      value: `OUD Expertise: ${provider.oudExpertise}`,
 
-      font:
-        fonts.font,
+      font: fonts.font,
 
-      size:
-        CONFIG.DETAIL_SIZE,
+      size: CONFIG.DETAIL_SIZE,
 
-      gapAfter:
-        1.5,
-    });
-  }
-
-  if (
-    provider.oudExpertise
-  ) {
-    lines.push({
-      value:
-        `OUD Expertise: ${provider.oudExpertise}`,
-
-      font:
-        fonts.font,
-
-      size:
-        CONFIG.DETAIL_SIZE,
-
-      gapAfter:
-        1.5,
+      gapAfter: 1.5,
     });
   }
 
   /*
    * Wrap all content.
    */
-  const result =
-    [];
+  const result = [];
 
-  for (
-    const line of
-      lines
-  ) {
-    const wrapped =
-      wrapText(
-        line.value,
-        line.font,
-        line.size,
-        columnWidth
-      );
+  for (const line of lines) {
+    const wrapped = wrapText(line.value, line.font, line.size, columnWidth);
 
-    for (
-      let i = 0;
-      i <
-      wrapped.length;
-      i++
-    ) {
+    for (let i = 0; i < wrapped.length; i++) {
       result.push({
-        text:
-          wrapped[i],
+        text: wrapped[i],
 
-        font:
-          line.font,
+        font: line.font,
 
-        size:
-          line.size,
+        size: line.size,
 
-        gapAfter:
-          i ===
-          wrapped.length - 1
-            ? line.gapAfter
-            : 0,
+        gapAfter: i === wrapped.length - 1 ? line.gapAfter : 0,
       });
     }
   }
@@ -2325,55 +1591,32 @@ function calculateLocationEntryHeight(
   location,
   fonts,
   columnWidth,
-  includeLocationHeader
+  includeLocationHeader,
 ) {
-  let height =
-    0;
+  let height = 0;
 
-  if (
-    includeLocationHeader
-  ) {
-    const headerLines =
-      getLocationHeaderLines(
-        location,
-        fonts,
-        columnWidth
-      );
+  if (includeLocationHeader) {
+    const headerLines = getLocationHeaderLines(location, fonts, columnWidth);
 
-    for (
-      const line of
-        headerLines
-    ) {
-      height +=
-        line.size +
-        CONFIG.DETAIL_LINE_GAP +
-        line.gapAfter;
+    for (const line of headerLines) {
+      height += line.size + CONFIG.DETAIL_LINE_GAP + line.gapAfter;
     }
 
     height += 3;
   }
 
-  const providerLines =
-    getProviderLines(
-      provider,
-      location,
-      fonts,
-      columnWidth
-    );
+  const providerLines = getProviderLines(
+    provider,
+    location,
+    fonts,
+    columnWidth,
+  );
 
-  for (
-    const line of
-      providerLines
-  ) {
-    height +=
-      line.size +
-      CONFIG.DETAIL_LINE_GAP +
-      line.gapAfter;
+  for (const line of providerLines) {
+    height += line.size + CONFIG.DETAIL_LINE_GAP + line.gapAfter;
   }
 
-  height +=
-    CONFIG.ENTRY_BOTTOM_GAP +
-    4;
+  height += CONFIG.ENTRY_BOTTOM_GAP + 4;
 
   return height;
 }
@@ -2390,51 +1633,30 @@ function drawLocationEntry(
   y,
   fonts,
   columnWidth,
-  includeLocationHeader
+  includeLocationHeader,
 ) {
-  let currentY =
-    y;
+  let currentY = y;
 
   /*
    * Location header.
    */
-  if (
-    includeLocationHeader
-  ) {
-    const headerLines =
-      getLocationHeaderLines(
-        location,
-        fonts,
-        columnWidth
-      );
+  if (includeLocationHeader) {
+    const headerLines = getLocationHeaderLines(location, fonts, columnWidth);
 
-    for (
-      const line of
-        headerLines
-    ) {
-      page.drawText(
-        line.text,
-        {
-          x,
+    for (const line of headerLines) {
+      page.drawText(line.text, {
+        x,
 
-          y:
-            currentY,
+        y: currentY,
 
-          size:
-            line.size,
+        size: line.size,
 
-          font:
-            line.font,
+        font: line.font,
 
-          color:
-            CONFIG.BLACK,
-        }
-      );
+        color: CONFIG.BLACK,
+      });
 
-      currentY -=
-        line.size +
-        CONFIG.DETAIL_LINE_GAP +
-        line.gapAfter;
+      currentY -= line.size + CONFIG.DETAIL_LINE_GAP + line.gapAfter;
     }
 
     currentY -= 3;
@@ -2443,215 +1665,119 @@ function drawLocationEntry(
   /*
    * Provider content.
    */
-  const providerLines =
-    getProviderLines(
-      provider,
-      location,
-      fonts,
-      columnWidth
-    );
+  const providerLines = getProviderLines(
+    provider,
+    location,
+    fonts,
+    columnWidth,
+  );
 
-  for (
-    const line of
-      providerLines
-  ) {
-    page.drawText(
-      line.text,
-      {
-        x,
+  for (const line of providerLines) {
+    page.drawText(line.text, {
+      x,
 
-        y:
-          currentY,
+      y: currentY,
 
-        size:
-          line.size,
+      size: line.size,
 
-        font:
-          line.font,
+      font: line.font,
 
-        color:
-          CONFIG.BLACK,
-      }
-    );
+      color: CONFIG.BLACK,
+    });
 
-    currentY -=
-      line.size +
-      CONFIG.DETAIL_LINE_GAP +
-      line.gapAfter;
+    currentY -= line.size + CONFIG.DETAIL_LINE_GAP + line.gapAfter;
   }
 
   /*
    * Separator.
    */
-  const separatorY =
-    currentY - 2;
+  const separatorY = currentY - 2;
 
   page.drawLine({
     start: {
       x,
 
-      y:
-        separatorY,
+      y: separatorY,
     },
 
     end: {
-      x:
-        x + columnWidth,
+      x: x + columnWidth,
 
-      y:
-        separatorY,
+      y: separatorY,
     },
 
-    thickness:
-      CONFIG.SEPARATOR_WIDTH,
+    thickness: CONFIG.SEPARATOR_WIDTH,
 
-    color:
-      CONFIG.LIGHT_LINE,
+    color: CONFIG.LIGHT_LINE,
   });
 
-  return (
-    separatorY -
-    CONFIG.ENTRY_BOTTOM_GAP
-  );
+  return separatorY - CONFIG.ENTRY_BOTTOM_GAP;
 }
 
 // ============================================================
 // INTRODUCTION PAGE
 // ============================================================
 
-function drawWrappedBlock(
-  page,
-  block,
-  fonts,
-  y
-) {
-  const font =
-    block.bold
-      ? fonts.bold
-      : fonts.font;
+function drawWrappedBlock(page, block, fonts, y) {
+  const font = block.bold ? fonts.bold : fonts.font;
 
-  const maxWidth =
-    CONFIG.PAGE_WIDTH -
-    CONFIG.LEFT_MARGIN -
-    CONFIG.RIGHT_MARGIN;
+  const maxWidth = CONFIG.PAGE_WIDTH - CONFIG.LEFT_MARGIN - CONFIG.RIGHT_MARGIN;
 
-  const lines =
-    [];
+  const lines = [];
 
-  const paragraphs =
-    String(
-      block.text
-    ).split("\n");
+  const paragraphs = String(block.text).split("\n");
 
-  for (
-    const paragraph of
-      paragraphs
-  ) {
-    if (
-      !paragraph.trim()
-    ) {
+  for (const paragraph of paragraphs) {
+    if (!paragraph.trim()) {
       lines.push("");
       continue;
     }
 
-    lines.push(
-      ...wrapText(
-        paragraph,
-        font,
-        block.size,
-        maxWidth
-      )
-    );
+    lines.push(...wrapText(paragraph, font, block.size, maxWidth));
   }
 
-  let currentY =
-    y;
+  let currentY = y;
 
-  for (
-    const line of
-      lines
-  ) {
+  for (const line of lines) {
     if (!line) {
-      currentY -=
-        block.size;
+      currentY -= block.size;
 
       continue;
     }
 
-    let x =
-      CONFIG.LEFT_MARGIN;
+    let x = CONFIG.LEFT_MARGIN;
 
-    if (
-      block.center
-    ) {
-      const width =
-        font.widthOfTextAtSize(
-          line,
-          block.size
-        );
+    if (block.center) {
+      const width = font.widthOfTextAtSize(line, block.size);
 
-      x =
-        (
-          CONFIG.PAGE_WIDTH -
-          width
-        ) /
-        2;
+      x = (CONFIG.PAGE_WIDTH - width) / 2;
     }
 
-    page.drawText(
-      line,
-      {
-        x,
+    page.drawText(line, {
+      x,
 
-        y:
-          currentY,
+      y: currentY,
 
-        size:
-          block.size,
+      size: block.size,
 
-        font,
+      font,
 
-        color:
-          CONFIG.BLACK,
-      }
-    );
+      color: CONFIG.BLACK,
+    });
 
-    currentY -=
-      block.size + 3;
+    currentY -= block.size + 3;
   }
 
-  return (
-    currentY -
-    block.gap
-  );
+  return currentY - block.gap;
 }
 
-function createIntroductionPage(
-  pdfDoc,
-  blocks,
-  fonts
-) {
-  const page =
-    pdfDoc.addPage([
-      CONFIG.PAGE_WIDTH,
-      CONFIG.PAGE_HEIGHT,
-    ]);
+function createIntroductionPage(pdfDoc, blocks, fonts) {
+  const page = pdfDoc.addPage([CONFIG.PAGE_WIDTH, CONFIG.PAGE_HEIGHT]);
 
-  let y =
-    CONFIG.PAGE_HEIGHT -
-    55;
+  let y = CONFIG.PAGE_HEIGHT - 55;
 
-  for (
-    const block of
-      blocks
-  ) {
-    y =
-      drawWrappedBlock(
-        page,
-        block,
-        fonts,
-        y
-      );
+  for (const block of blocks) {
+    y = drawWrappedBlock(page, block, fonts, y);
   }
 
   return page;
@@ -2661,31 +1787,20 @@ function createIntroductionPage(
 // CLEAR TEMPLATE DIRECTORY PAGE
 // ============================================================
 
-function clearDirectoryTemplate(
-  page
-) {
+function clearDirectoryTemplate(page) {
   /*
    * Cover provider body.
    */
   page.drawRectangle({
     x: 0,
 
-    y:
-      CONFIG.COVER_BODY_FROM_Y,
+    y: CONFIG.COVER_BODY_FROM_Y,
 
-    width:
-      CONFIG.PAGE_WIDTH,
+    width: CONFIG.PAGE_WIDTH,
 
-    height:
-      CONFIG.COVER_BODY_TO_Y -
-      CONFIG.COVER_BODY_FROM_Y,
+    height: CONFIG.COVER_BODY_TO_Y - CONFIG.COVER_BODY_FROM_Y,
 
-    color:
-      rgb(
-        1,
-        1,
-        1
-      ),
+    color: rgb(1, 1, 1),
   });
 
   /*
@@ -2696,17 +1811,11 @@ function clearDirectoryTemplate(
 
     y: 690,
 
-    width:
-      CONFIG.PAGE_WIDTH,
+    width: CONFIG.PAGE_WIDTH,
 
     height: 65,
 
-    color:
-      rgb(
-        1,
-        1,
-        1
-      ),
+    color: rgb(1, 1, 1),
   });
 
   /*
@@ -2717,17 +1826,11 @@ function clearDirectoryTemplate(
 
     y: 0,
 
-    width:
-      CONFIG.PAGE_WIDTH,
+    width: CONFIG.PAGE_WIDTH,
 
     height: 42,
 
-    color:
-      rgb(
-        1,
-        1,
-        1
-      ),
+    color: rgb(1, 1, 1),
   });
 }
 
@@ -2740,7 +1843,7 @@ async function createDirectoryPage(
   sourceDoc,
   sectionTitle,
   fonts,
-  pageNumber
+  pageNumber,
 ) {
   /*
    * IMPORTANT:
@@ -2750,105 +1853,68 @@ async function createDirectoryPage(
    *
    * This preserves the template layout.
    */
-  const [
-    copiedPage,
-  ] =
-    await pdfDoc.copyPages(
-      sourceDoc,
-      [
-        CONFIG.SAMPLE_PAGE_INDEX,
-      ]
-    );
+  const [copiedPage] = await pdfDoc.copyPages(sourceDoc, [
+    CONFIG.SAMPLE_PAGE_INDEX,
+  ]);
 
-  pdfDoc.addPage(
-    copiedPage
-  );
+  pdfDoc.addPage(copiedPage);
 
   /*
    * Remove sample provider content.
    */
-  clearDirectoryTemplate(
-    copiedPage
-  );
+  clearDirectoryTemplate(copiedPage);
 
   /*
    * Section heading.
    */
-  copiedPage.drawText(
-    clean(
-      sectionTitle
-    ),
-    {
-      x:
-        CONFIG.LEFT_MARGIN,
+  copiedPage.drawText(clean(sectionTitle), {
+    x: CONFIG.LEFT_MARGIN,
 
-      y: 723,
+    y: 723,
 
-      size:
-        CONFIG.SECTION_HEADING_SIZE,
+    size: CONFIG.SECTION_HEADING_SIZE,
 
-      font:
-        fonts.bold,
+    font: fonts.bold,
 
-      color:
-        CONFIG.SECTION_COLOR,
-    }
-  );
+    color: CONFIG.SECTION_COLOR,
+  });
 
   /*
    * Footer.
    */
-  copiedPage.drawText(
-    CONFIG.FOOTER_TEXT,
-    {
-      x:
-        CONFIG.LEFT_MARGIN,
+  copiedPage.drawText(CONFIG.FOOTER_TEXT, {
+    x: CONFIG.LEFT_MARGIN,
 
-      y: 15,
+    y: 15,
 
-      size:
-        CONFIG.FOOTER_SIZE,
+    size: CONFIG.FOOTER_SIZE,
 
-      font:
-        fonts.font,
+    font: fonts.font,
 
-      color:
-        CONFIG.FOOTER_COLOR,
-    }
-  );
+    color: CONFIG.FOOTER_COLOR,
+  });
 
   /*
    * Page number.
    */
-  const pageText =
-    `Page ${pageNumber}`;
+  const pageText = `Page ${pageNumber}`;
 
-  const pageTextWidth =
-    fonts.font.widthOfTextAtSize(
-      pageText,
-      CONFIG.FOOTER_SIZE
-    );
-
-  copiedPage.drawText(
+  const pageTextWidth = fonts.font.widthOfTextAtSize(
     pageText,
-    {
-      x:
-        CONFIG.PAGE_WIDTH -
-        CONFIG.RIGHT_MARGIN -
-        pageTextWidth,
-
-      y: 15,
-
-      size:
-        CONFIG.FOOTER_SIZE,
-
-      font:
-        fonts.font,
-
-      color:
-        CONFIG.FOOTER_COLOR,
-    }
+    CONFIG.FOOTER_SIZE,
   );
+
+  copiedPage.drawText(pageText, {
+    x: CONFIG.PAGE_WIDTH - CONFIG.RIGHT_MARGIN - pageTextWidth,
+
+    y: 15,
+
+    size: CONFIG.FOOTER_SIZE,
+
+    font: fonts.font,
+
+    color: CONFIG.FOOTER_COLOR,
+  });
 
   return copiedPage;
 }
@@ -2864,121 +1930,76 @@ async function renderSection(
   providers,
   fonts,
   columnWidth,
-  pageNumber
+  pageNumber,
 ) {
-  console.log(
-    `Generating section: ${section}`
-  );
+  console.log(`Generating section: ${section}`);
 
-  let currentPage =
-    await createDirectoryPage(
-      pdfDoc,
-      sourceDoc,
-      section,
-      fonts,
-      pageNumber
-    );
+  let currentPage = await createDirectoryPage(
+    pdfDoc,
+    sourceDoc,
+    section,
+    fonts,
+    pageNumber,
+  );
 
   pageNumber++;
 
   /*
    * Current Y position for each column.
    */
-  let columnY =
-    Array(
-      CONFIG.COLUMN_COUNT
-    ).fill(
-      CONFIG.CONTENT_TOP
-    );
+  let columnY = Array(CONFIG.COLUMN_COUNT).fill(CONFIG.CONTENT_TOP);
 
   /*
    * Track location heading
    * currently used in each column.
    */
-  let columnLocationKeys =
-    Array(
-      CONFIG.COLUMN_COUNT
-    ).fill("");
+  let columnLocationKeys = Array(CONFIG.COLUMN_COUNT).fill("");
 
-  for (
-    const provider of
-      providers
-  ) {
-    const locations =
-      getProviderLocations(
-        provider
-      );
+  for (const provider of providers) {
+    const locations = getProviderLocations(provider);
 
-    for (
-      const location of
-        locations
-    ) {
-      const locationKey =
-        [
-          location.state,
-          location.county,
-          location.city,
-          location.zip,
-        ]
-          .map(clean)
-          .join("|");
+    for (const location of locations) {
+      const locationKey = [
+        location.state,
+        location.county,
+        location.city,
+        location.zip,
+      ]
+        .map(clean)
+        .join("|");
 
-      let placed =
-        false;
+      let placed = false;
 
       /*
        * Try all columns on current page.
        */
-      for (
-        let col = 0;
-        col <
-        CONFIG.COLUMN_COUNT;
-        col++
-      ) {
-        const includeHeader =
-          columnLocationKeys[
-            col
-          ] !==
-          locationKey;
+      for (let col = 0; col < CONFIG.COLUMN_COUNT; col++) {
+        const includeHeader = columnLocationKeys[col] !== locationKey;
 
-        const requiredHeight =
-          calculateLocationEntryHeight(
+        const requiredHeight = calculateLocationEntryHeight(
+          provider,
+          location,
+          fonts,
+          columnWidth,
+          includeHeader,
+        );
+
+        if (columnY[col] - requiredHeight >= CONFIG.CONTENT_BOTTOM) {
+          const x =
+            CONFIG.LEFT_MARGIN + col * (columnWidth + CONFIG.COLUMN_GAP);
+
+          columnY[col] = drawLocationEntry(
+            currentPage,
             provider,
             location,
+            x,
+            columnY[col],
             fonts,
             columnWidth,
-            includeHeader
+            includeHeader,
           );
 
-        if (
-          columnY[col] -
-            requiredHeight >=
-          CONFIG.CONTENT_BOTTOM
-        ) {
-          const x =
-            CONFIG.LEFT_MARGIN +
-            col *
-              (
-                columnWidth +
-                CONFIG.COLUMN_GAP
-              );
-
-          columnY[col] =
-            drawLocationEntry(
-              currentPage,
-              provider,
-              location,
-              x,
-              columnY[col],
-              fonts,
-              columnWidth,
-              includeHeader
-            );
-
-          columnLocationKeys[
-            col
-          ] =
-            locationKey;
+          columnLocationKeys[col] = locationKey;
 
           placed = true;
 
@@ -2991,49 +2012,36 @@ async function renderSection(
        * Create a new page.
        */
       if (!placed) {
-        currentPage =
-          await createDirectoryPage(
-            pdfDoc,
-            sourceDoc,
-            section,
-            fonts,
-            pageNumber
-          );
+        currentPage = await createDirectoryPage(
+          pdfDoc,
+          sourceDoc,
+          section,
+          fonts,
+          pageNumber,
+        );
 
         pageNumber++;
 
-        columnY =
-          Array(
-            CONFIG.COLUMN_COUNT
-          ).fill(
-            CONFIG.CONTENT_TOP
-          );
+        columnY = Array(CONFIG.COLUMN_COUNT).fill(CONFIG.CONTENT_TOP);
 
-        columnLocationKeys =
-          Array(
-            CONFIG.COLUMN_COUNT
-          ).fill("");
+        columnLocationKeys = Array(CONFIG.COLUMN_COUNT).fill("");
 
         /*
          * Place the current entry
          * in the first column.
          */
-        columnY[0] =
-          drawLocationEntry(
-            currentPage,
-            provider,
-            location,
-            CONFIG.LEFT_MARGIN,
-            columnY[0],
-            fonts,
-            columnWidth,
-            true
-          );
+        columnY[0] = drawLocationEntry(
+          currentPage,
+          provider,
+          location,
+          CONFIG.LEFT_MARGIN,
+          columnY[0],
+          fonts,
+          columnWidth,
+          true,
+        );
 
-        columnLocationKeys[
-          0
-        ] =
-          locationKey;
+        columnLocationKeys[0] = locationKey;
       }
     }
   }
@@ -3046,63 +2054,36 @@ async function renderSection(
 // ============================================================
 
 async function generateProviderDirectory() {
-  console.log(
-    "Starting provider directory generation..."
-  );
+  console.log("Starting provider directory generation...");
 
   // ----------------------------------------------------------
   // Validate input files
   // ----------------------------------------------------------
 
-  assertFileExists(
-    CONFIG.templatePath,
-    "Provider PDF template"
-  );
+  assertFileExists(CONFIG.templatePath, "Provider PDF template");
 
   // ----------------------------------------------------------
   // Load template
   // ----------------------------------------------------------
 
-  const templateBytes =
-    fs.readFileSync(
-      CONFIG.templatePath
-    );
+  const templateBytes = fs.readFileSync(CONFIG.templatePath);
 
-  if (
-    !templateBytes ||
-    templateBytes
-      .subarray(
-        0,
-        5
-      )
-      .toString() !==
-      "%PDF-"
-  ) {
-    throw new Error(
-      "Template is not a valid PDF."
-    );
+  if (!templateBytes || templateBytes.subarray(0, 5).toString() !== "%PDF-") {
+    throw new Error("Template is not a valid PDF.");
   }
 
-  const sourceDoc =
-    await PDFDocument.load(
-      templateBytes
-    );
+  const sourceDoc = await PDFDocument.load(templateBytes);
 
-  const templatePageCount =
-    sourceDoc.getPageCount();
+  const templatePageCount = sourceDoc.getPageCount();
 
-  console.log(
-    `Template pages: ${templatePageCount}`
-  );
+  console.log(`Template pages: ${templatePageCount}`);
 
   if (
-    CONFIG.SAMPLE_PAGE_INDEX <
-      0 ||
-    CONFIG.SAMPLE_PAGE_INDEX >=
-      templatePageCount
+    CONFIG.SAMPLE_PAGE_INDEX < 0 ||
+    CONFIG.SAMPLE_PAGE_INDEX >= templatePageCount
   ) {
     throw new Error(
-      `SAMPLE_PAGE_INDEX ${CONFIG.SAMPLE_PAGE_INDEX} is invalid. Template contains ${templatePageCount} pages.`
+      `SAMPLE_PAGE_INDEX ${CONFIG.SAMPLE_PAGE_INDEX} is invalid. Template contains ${templatePageCount} pages.`,
     );
   }
 
@@ -3110,22 +2091,15 @@ async function generateProviderDirectory() {
   // Create output PDF
   // ----------------------------------------------------------
 
-  const pdfDoc =
-    await PDFDocument.create();
+  const pdfDoc = await PDFDocument.create();
 
   // ----------------------------------------------------------
   // Fonts
   // ----------------------------------------------------------
 
-  const font =
-    await pdfDoc.embedFont(
-      StandardFonts.Helvetica
-    );
+  const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
-  const bold =
-    await pdfDoc.embedFont(
-      StandardFonts.HelveticaBold
-    );
+  const bold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
   const fonts = {
     font,
@@ -3136,28 +2110,19 @@ async function generateProviderDirectory() {
   // Introduction page 1
   // ----------------------------------------------------------
 
-  createIntroductionPage(
-    pdfDoc,
-    INTRO_PAGE_1,
-    fonts
-  );
+  createIntroductionPage(pdfDoc, INTRO_PAGE_1, fonts);
 
   // ----------------------------------------------------------
   // Introduction page 2
   // ----------------------------------------------------------
 
-  createIntroductionPage(
-    pdfDoc,
-    INTRO_PAGE_2,
-    fonts
-  );
+  createIntroductionPage(pdfDoc, INTRO_PAGE_2, fonts);
 
   // ----------------------------------------------------------
   // GET PCP DATA FROM MONGODB
   // ----------------------------------------------------------
 
-  const pcpRows =
-    await getPCPsFromMongoDB();
+  const pcpRows = await getPCPsFromMongoDB();
 
   /*
    * IMPORTANT:
@@ -3167,10 +2132,7 @@ async function generateProviderDirectory() {
    *
    * No Excel is used anywhere.
    */
-  const pcpProviders =
-    buildPCPsFromMongoRows(
-      pcpRows
-    );
+  const pcpProviders = buildPCPsFromMongoRows(pcpRows);
 
   // ----------------------------------------------------------
   // READ SPECIALISTS FROM MONGODB
@@ -3187,77 +2149,43 @@ async function generateProviderDirectory() {
 
   const facilityRows = await getFacilityProvidersFromMongoDB();
 
-  const facilities =
-    facilityRows
-      .map(
-        normalizeFacility
-      )
-      .filter(Boolean);
+  const facilities = facilityRows.map(normalizeFacility).filter(Boolean);
 
   // ----------------------------------------------------------
   // LOG DATA COUNTS
   // ----------------------------------------------------------
 
-  console.log(
-    `PCP database rows: ${pcpRows.length}`
-  );
+  console.log(`PCP database rows: ${pcpRows.length}`);
 
-  console.log(
-    `PCPs from MongoDB: ${pcpProviders.length}`
-  );
+  console.log(`PCPs from MongoDB: ${pcpProviders.length}`);
 
-  console.log(
-    `Specialists from MongoDB: ${specialists.length}`
-  );
+  console.log(`Specialists from MongoDB: ${specialists.length}`);
 
-  console.log(
-    `Facilities from MongoDB: ${facilities.length}`
-  );
+  console.log(`Facilities from MongoDB: ${facilities.length}`);
 
   // ----------------------------------------------------------
   // BUILD GROUPS
   // ----------------------------------------------------------
 
-  const {
-    groups,
-    sections,
-  } =
-    buildGroups(
-      pcpProviders,
-      specialists,
-      facilities
-    );
-
-  console.log(
-    "Sections:",
-    sections
+  const { groups, sections } = buildGroups(
+    pcpProviders,
+    specialists,
+    facilities,
   );
+
+  console.log("Sections:", sections);
 
   // ----------------------------------------------------------
   // Column width
   // ----------------------------------------------------------
 
-  const totalGap =
-    CONFIG.COLUMN_GAP *
-    (
-      CONFIG.COLUMN_COUNT -
-      1
-    );
+  const totalGap = CONFIG.COLUMN_GAP * (CONFIG.COLUMN_COUNT - 1);
 
   const columnWidth =
-    (
-      CONFIG.PAGE_WIDTH -
-      CONFIG.LEFT_MARGIN -
-      CONFIG.RIGHT_MARGIN -
-      totalGap
-    ) /
+    (CONFIG.PAGE_WIDTH - CONFIG.LEFT_MARGIN - CONFIG.RIGHT_MARGIN - totalGap) /
     CONFIG.COLUMN_COUNT;
 
-  console.log(
-    `Column width: ${columnWidth.toFixed(
-      2
-    )}`
-  );
+  console.log(`Column width: ${columnWidth.toFixed(2)}`);
 
   // ----------------------------------------------------------
   // Generate directory sections
@@ -3265,145 +2193,79 @@ async function generateProviderDirectory() {
 
   let pageNumber = 3;
 
-  for (
-    const section of
-      sections
-  ) {
-    const providers =
-      groups.get(
-        section
-      ) || [];
+  for (const section of sections) {
+    const providers = groups.get(section) || [];
 
-    if (
-      !providers.length
-    ) {
+    if (!providers.length) {
       continue;
     }
 
-    pageNumber =
-      await renderSection(
-        pdfDoc,
-        sourceDoc,
-        section,
-        providers,
-        fonts,
-        columnWidth,
-        pageNumber
-      );
+    pageNumber = await renderSection(
+      pdfDoc,
+      sourceDoc,
+      section,
+      providers,
+      fonts,
+      columnWidth,
+      pageNumber,
+    );
   }
 
   // ----------------------------------------------------------
   // Save PDF
   // ----------------------------------------------------------
 
-  const outputBytes =
-    await pdfDoc.save({
-      useObjectStreams:
-        false,
-    });
+  const outputBytes = await pdfDoc.save({
+    useObjectStreams: false,
+  });
 
-  const outputBuffer =
-    Buffer.from(
-      outputBytes
-    );
+  const outputBuffer = Buffer.from(outputBytes);
 
-  if (
-    outputBuffer
-      .subarray(
-        0,
-        5
-      )
-      .toString() !==
-    "%PDF-"
-  ) {
-    throw new Error(
-      "Generated PDF is invalid."
-    );
+  if (outputBuffer.subarray(0, 5).toString() !== "%PDF-") {
+    throw new Error("Generated PDF is invalid.");
   }
 
   // ----------------------------------------------------------
   // Create output directory
   // ----------------------------------------------------------
 
-  fs.mkdirSync(
-    path.dirname(
-      CONFIG.outputPath
-    ),
-    {
-      recursive: true,
-    }
-  );
+  fs.mkdirSync(path.dirname(CONFIG.outputPath), {
+    recursive: true,
+  });
 
   // ----------------------------------------------------------
   // Write PDF
   // ----------------------------------------------------------
 
-  fs.writeFileSync(
-    CONFIG.outputPath,
-    outputBuffer
-  );
+  fs.writeFileSync(CONFIG.outputPath, outputBuffer);
 
-  const stat =
-    fs.statSync(
-      CONFIG.outputPath
-    );
+  const stat = fs.statSync(CONFIG.outputPath);
 
   // ----------------------------------------------------------
   // Final output
   // ----------------------------------------------------------
 
-  console.log(
-    "\n========================================"
-  );
+  console.log("\n========================================");
+
+  console.log("Provider directory generated successfully.");
+
+  console.log(`Output: ${path.resolve(CONFIG.outputPath)}`);
+
+  console.log(`Size: ${(stat.size / 1024).toFixed(2)} KB`);
+
+  console.log(`Pages: ${pdfDoc.getPageCount()}`);
 
   console.log(
-    "Provider directory generated successfully."
+    `PCPs: ${groups.get("Primary Care Providers (PCPs)")?.length || 0}`,
   );
 
-  console.log(
-    `Output: ${path.resolve(
-      CONFIG.outputPath
-    )}`
-  );
+  console.log(`Specialists: ${groups.get("Specialists")?.length || 0}`);
 
-  console.log(
-    `Size: ${(
-      stat.size / 1024
-    ).toFixed(2)} KB`
-  );
+  console.log(`Facilities: ${facilities.length}`);
 
-  console.log(
-    `Pages: ${pdfDoc.getPageCount()}`
-  );
-
-  console.log(
-    `PCPs: ${
-      groups.get(
-        "Primary Care Providers (PCPs)"
-      )?.length || 0
-    }`
-  );
-
-  console.log(
-    `Specialists: ${
-      groups.get(
-        "Specialists"
-      )?.length || 0
-    }`
-  );
-
-  console.log(
-    `Facilities: ${facilities.length}`
-  );
-
-  console.log(
-    "========================================\n"
-  );
+  console.log("========================================\n");
 }
 
 module.exports = {
   generateProviderDirectory,
 };
-// ============================================================
-// RUN
-// ============================================================
